@@ -1,1 +1,3 @@
-Welcome to the finicky wiki!
+Welcome to the Finicky wiki!
+
+
