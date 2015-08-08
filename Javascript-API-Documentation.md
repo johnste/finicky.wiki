@@ -19,6 +19,7 @@ finicky.onUrl(function handler, Object options)
 // var strategy = {
 //   String url // New url to use
 //   String bundleIdentifier // Bundle identifier of desired process to spawn
+//   Boolean openInBackground // true = Open the link in the background (do not activate the browser window), false = Activate the browser, null = Use default
 // }
 //
 ~~~
