@@ -5,7 +5,7 @@
 finicky.defaultBrowser(String browser)
 // Set the default browser to use when no other browser matches
 
-finicky.onUrl(function handler, Object options)
+finicky.onUrl(function handler, Object options, Object strategy)
 // Add url handler that is triggered whenever an url is opened. The handler 
 // receives the url about to be opened. 
 //
@@ -13,6 +13,8 @@ finicky.onUrl(function handler, Object options)
 // {
 //   String sourceBundleIdentifier // Bundle identifier of the application that triggered the url opening
 // }
+//
+// strategy is and object containing the currently active strategy
 //
 // Returns object:
 //
