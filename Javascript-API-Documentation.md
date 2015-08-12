@@ -12,6 +12,12 @@ finicky.onUrl(function handler, Object options, Object strategy)
 // options contains:
 // {
 //   String sourceBundleIdentifier // Bundle identifier of the application that triggered the url opening
+//   Object flags { // Object with boolean flags for modifier keys being pressed or not: 
+//      shift: Boolean
+//      alt: Boolean
+//      ctrl: Boolean
+//      cmd: Boolean
+//   }
 // }
 //
 // strategy is and object containing the currently active strategy
