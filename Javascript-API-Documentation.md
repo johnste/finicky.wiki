@@ -26,7 +26,7 @@ finicky.onUrl(function handler, Object options, Object strategy)
 //
 // var strategy = {
 //   String url // New url to use
-//   String bundleIdentifier // Bundle identifier of desired process to spawn
+//   String bundleIdentifier OR Array bundleIdenfitiers // Bundle identifier of desired process to spawn. If multiple bundle identifiers are supplied, finicky opens the url in the first one that is running. If none are running, the first one in the array is started.
 //   Boolean openInBackground // true = Open the link in the background (do not activate the browser window), false = Activate the browser, null = Use default
 // }
 //
