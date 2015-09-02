@@ -36,10 +36,11 @@ finicky.onUrl(function handler, Object options, Object strategy)
 
 Finicky identifies browsers by their bundle identifier. These are bundle identifiers for common browsers:
 
-| Browser              | Bundle Identifier        |
-|----------------------|--------------------------|
-| Google Chrome        | com.google.Chrome        |
-| Google Chrome Canary | com.google.Chrome.canary |
-| Opera                | com.operasoftware.Opera  |
-| Mozilla Firefox      | org.mozilla.firefox      |
-| Safari               | com.apple.Safari         |
+| Browser                 | Bundle Identifier                   |
+|-------------------------|-------------------------------------|
+| Google Chrome           | com.google.Chrome                   |
+| Google Chrome Canary    | com.google.Chrome.canary            |
+| Opera                   | com.operasoftware.Opera             |
+| Mozilla Firefox         | org.mozilla.firefox                 |
+| FirefoxDeveloperEdition | org.mozilla.firefoxdeveloperedition |
+| Safari                  | com.apple.Safari                    |
