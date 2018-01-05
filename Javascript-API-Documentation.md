@@ -2,7 +2,7 @@
 
 ~~~javascript
 
-finicky.defaultBrowser(String browser)
+finicky.setDefaultBrowser(String browser)
 // Set the default browser to use when no other browser matches
 
 finicky.onUrl(function handler, Object options, Object strategy)
