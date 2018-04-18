@@ -1,6 +1,4 @@
-# Javascript API Documentation ![Finicky Logo](https://raw.githubusercontent.com/johnste/finicky/master/Finicky/Finicky/statusitem%402x.png)
-
-## API
+## Javascript API
 
 ~~~javascript
 
