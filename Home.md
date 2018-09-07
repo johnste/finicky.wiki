@@ -47,3 +47,9 @@ Finicky identifies browsers by their bundle identifier. These are bundle identif
 | Mozilla Firefox           | org.mozilla.firefox                 |
 | Firefox Developer Edition | org.mozilla.firefoxdeveloperedition |
 | Safari                    | com.apple.Safari                    |
+| Brave                     | com.electron.brave                  |
+| Brave Developer           | com.brave.Browser.dev               |
+
+To find a browsers Bundle Identifier, for example Safari, execute in Terminal:
+
+`mdls -name kMDItemCFBundleIdentifier -r /Applications/Safari.app`
