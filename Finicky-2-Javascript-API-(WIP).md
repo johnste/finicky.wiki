@@ -1,6 +1,6 @@
 ```js
 
-// The API for finicky 2 is still a work in progress and might change. 
+// The API for finicky 2 is still a work in progress and might change or break without notice. 
 
 var browser = {
   helium: 'com.JadenGeller.Helium',
