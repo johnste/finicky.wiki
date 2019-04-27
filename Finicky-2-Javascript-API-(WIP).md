@@ -1,5 +1,7 @@
 ```js
 
+// The API for finicky 2 is still a work in progress and might change. 
+
 var browser = {
   helium: 'com.JadenGeller.Helium',
   chrome: 'com.google.Chrome',
@@ -18,22 +20,16 @@ module.exports = {
     {
       // Always open social media sites in Chrome
       match: /^https?:\/\/(youtube|facebook|twitter|linkedin|keep\.google)\.com/,
-      value: "Google Chrome"
+      browser: "Google Chrome"
     },
     {
       // Open a specific url in a browser
       match: ["https://specificwebsite.com", "https://otherwebsite.com"],
-      value: {
-        value: browser.chromeCanary,
-      }
+      browser: browser.chromeCanary,
     },
     {
-      // Rewrite bing.com to duck.com
       match: "https://bing.com",
-      value: {
-        value: "Safari",
-        url: "https://duck.com"
-      }
+      browser: "Safari"
     }
   ]
 }
