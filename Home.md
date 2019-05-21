@@ -44,6 +44,6 @@ Feel free to add your own
 ```js
 {
   match: finicky.matchDomains(["google.com"]),
-  url: "http://duckduckgo.com"
+  url: "https://duckduckgo.com"
 }
 ```
