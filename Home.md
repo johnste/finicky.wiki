@@ -1,6 +1,6 @@
 # Configuration ideas
 
-Feel free to add your own
+Feel free to add your own.
 
 ## Rewrites
 
@@ -45,5 +45,15 @@ Feel free to add your own
 {
   match: finicky.matchDomains(["google.com"]),
   url: "https://duckduckgo.com"
+}
+```
+
+### Handlers
+
+### Open Spotify links in Spotify app
+```js
+{
+  match: finicky.matchDomains("open.spotify.com"),
+  browser: "Spotify"
 }
 ```
