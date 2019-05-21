@@ -1,6 +1,4 @@
-# Configuration ideas
-
-Feel free to add your own.
+Feel free to add your own ideas how to use Finicky.
 
 ## Rewrites
 
