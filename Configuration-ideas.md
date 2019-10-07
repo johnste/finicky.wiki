@@ -13,6 +13,16 @@ Feel free to add your own ideas how to use Finicky.
 }
 ```
 
+### Matching an array of multiple apps
+```js
+{
+    // Open any link clicked in Mail & Outlook in Google Chrome
+    match: ({ sourceBundleIdentifier }) =>
+     ["com.apple.mail","com.microsoft.Outlook"].includes(sourceBundleIdentifier),
+    browser: "Google Chrome"
+}
+```
+
 ### Replace domain of urls to amazon.com with smile.amazon.com
 ```js
 {    
