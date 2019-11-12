@@ -1,4 +1,4 @@
-Feel free to add your own ideas how to use Finicky.
+Feel free to add your own ideas for how to use Finicky.
 
 ## Rewrites
 
@@ -56,12 +56,20 @@ Feel free to add your own ideas how to use Finicky.
 }
 ```
 
-### Handlers
+## Handlers
 
 ### Open Spotify links in Spotify app
 ```js
 {
   match: finicky.matchDomains("open.spotify.com"),
   browser: "Spotify"
+}
+```
+
+### Open Zoom links in Zoom app
+```js
+{
+  match: /zoom.us\/j\//,
+  browser: "us.zoom.xos"
 }
 ```
