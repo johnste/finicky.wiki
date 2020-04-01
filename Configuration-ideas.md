@@ -73,3 +73,11 @@ Feel free to add your own ideas for how to use Finicky.
   browser: "us.zoom.xos"
 }
 ```
+
+### Open links of example.com including 'Finicky' in the path
+```js
+{
+  match: ({ url }) => url.host.includes("example.com") && url.pathname.includes("Finicky"),
+  browser: "us.zoom.xos"
+}
+```
