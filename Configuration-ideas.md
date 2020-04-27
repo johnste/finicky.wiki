@@ -1,7 +1,5 @@
 Feel free to add your own ideas for how to use Finicky.
 
-Schema of the url object can be found in source code : https://github.com/johnste/finicky/blob/36301891ad99a9fb84b8c62d93a430c1d617d295/Finicky/Finicky/finickyConfigAPI.js#L237
-
 ## Rewrites
 
 ### Force https for all urls
