@@ -81,3 +81,30 @@ Feel free to add your own ideas for how to use Finicky.
   browser: "us.zoom.xos"
 }
 ```
+
+### Open Apple Music links in the Music app
+```js
+rewrite: [
+    {
+        // Rewrite Apple Music links to use `itmss` as protocol
+        match: finicky.matchHostnames([
+            "music.apple.com",
+            "geo.music.apple.com",
+        ]),
+        url: ({ url }) => ({
+            ...url,
+            protocol: "itmss"
+        }),
+    },
+],
+handlers: [
+    {
+        // Open Apple Music links directly in Music.app
+        match: finicky.matchHostnames([
+            "music.apple.com",
+            "geo.music.apple.com",
+        ]),
+        browser: "Music",
+    },
+],
+```
