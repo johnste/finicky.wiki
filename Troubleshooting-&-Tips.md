@@ -14,3 +14,12 @@ module.exports = {
   }]
 }
 ```
+
+
+You can also directly query the bundle identifier from an application using the mdls(1) command:
+```
+Mac:~ me$ mdls /Applications/iPhoto.app | grep kMDItemCF
+kMDItemCFBundleIdentifier           = "com.apple.iPhoto"
+```
+
+(credit to [Mike Bradshaw](https://apple.stackexchange.com/questions/115947/locating-an-app-by-its-bundle-identifier-from-the-command-line))
