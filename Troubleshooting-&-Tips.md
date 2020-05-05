@@ -23,3 +23,16 @@ kMDItemCFBundleIdentifier           = "com.apple.iPhoto"
 ```
 
 (credit to [Mike Bradshaw](https://apple.stackexchange.com/questions/115947/locating-an-app-by-its-bundle-identifier-from-the-command-line))
+
+## I want to see all incoming parameters to the url handling functions
+
+Add a url rewrite handler like this and it will output the full object to the finicky console.
+```js
+{
+  match(all) {
+    finicky.log(JSON.stringify(all, null, 2));
+    return false;
+  },
+  url: ({ url }) => url,
+}
+```
