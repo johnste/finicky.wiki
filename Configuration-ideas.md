@@ -55,6 +55,16 @@ Feel free to add your own ideas for how to use Finicky.
   url: "https://duckduckgo.com"
 }
 ```
+### Open Trello links in Trello app
+```js
+{    
+   match: finicky.matchDomains(["trello.com"]),
+   url: ({ url }) => ({
+      ...url,
+      protocol: "trello"
+   })
+}
+```
 
 ## Handlers
 
