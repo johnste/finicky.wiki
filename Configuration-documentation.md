@@ -5,6 +5,7 @@
 - [Rewriting urls](#rewriting-urls)
 - [Options](#options)
 - [Example configuration](#example-configuration)
+- [API Specification](#api-specification)
 # Matching urls
 
 ```js
@@ -207,4 +208,62 @@ module.exports = {
     }
   ]
 };
+```
+
+# API specification
+
+## finicky.log(message: string)
+Logs a string to the finicky console
+```js
+module.exports = {
+  defaultBrowser: "Google Chrome",
+  handlers: [{
+    match: ({ url, urlString }) => {
+      finicky.log("Recieved url " + urlString);
+      return url.hostname === "apple.com";
+    }
+    browser: "Safari"
+  }]
+}
+```
+
+## finicky.notify(title: string, subtitle: string)
+Display a notification
+```js
+module.exports = {
+  defaultBrowser: "Google Chrome",
+  handlers: [{
+    match: ({ url, urlString }) => {
+      finicky.notify("Recieved url", urlString);
+      return url.hostname === "apple.com";
+    }
+    browser: "Safari"
+  }]
+}
+```
+## finicky.getBattery() => { isCharging: bool, isPluggedIn: bool, chargePercentage: number } 
+Get the battery status
+```js
+module.exports = {
+  defaultBrowser: "Google Chrome",
+  handlers: [{
+    match: ({ url, urlString }) => {
+      // Start Safari if battery is low
+      return (finicky.getBattery().chargePercentage < 50) 
+    }
+    browser: "Safari"
+  }]
+}
+```
+
+## finicky.matchHostnames(matchers: string | RegExp | (string | RegExp)[]) => bool
+Utility function to make it easier to match on the domain part 
+```js
+module.exports = {
+  defaultBrowser: "Google Chrome",
+  handlers: [{
+    match: finicky.matchDomains(["apple.com", /example\.(com|org|net)/])
+    browser: "Safari"
+  }]
+}
 ```
