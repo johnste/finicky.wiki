@@ -104,5 +104,42 @@ If you want to force the string type you can supply it in a browser object:
   }
 ```
 
-# Changing requested urls
+# Rewriting urls
+
+If you want to change the incoming url in any way, you can do that in a couple of different ways.
+
+```js
+module.exports = {
+  defaultBrowser: "Safari",
+  rewrite: [
+    {
+      match: ({ url }) => url.hostname.endsWith("example.org"),
+      url: *URL*,
+    },
+  ],
+};
+```
+
+The url property can either be:
+
+```js
+  // A string for the a completely new url
+  url: "http://example.com?something=else"
+```
+```js
+  // A URL Object
+  url: {
+    "host": "example.com",
+    "protocol": "https"
+  }
+```
+```js
+  // A function that returns either a url string or a url object
+  url: ({ url }) => {
+    return {
+      ...url,
+      protocol: "https"
+    }
+  }
+```
 
