@@ -18,28 +18,85 @@ module.exports = {
 };
 ```
 
-A handler or url rewrite always begins with a matcher. There are a couple of different ways to match a url:
-1. ### A string match for the complete url (subject to change)
+### Examples
+
+A handler or url rewrite always needs a matcher to match the incoming url. There are a couple of different ways to match a url:
 
 ```js
-  match: "http://example.com/path?query" // Only matches that exact url`
+  // Only matches that exact url
+  match: "http://example.com/path?query" 
 ```
-
-2. ### A regular expression
 ```js
-  match: /^https?:\/\/example\.com/.*$/ // Matches anything the Regular Expression matches
+  // Matches anything the Regular Expression matches
+  match: /^https?:\/\/example\.com/.*$/ 
 ```
-
-3. ### A function that accepts some arguments. The full parameter description for functions is available [here](https://github.com/johnste/finicky/wiki/Function-parameters)
 ```js
+  // A function that accepts some arguments. 
   match: ({ url }) => url.host === "example.com"
 ```
-
-4. ### Or, an array with any combination of the above
 ```js
+  // Or, an array with any combination of the above
   match: ["https://example.com", /^http:\/\/example.(org|com)\/.*/]
+```
+
+The full parameter description for functions is available [here](https://github.com/johnste/finicky/wiki/Function-parameters)
+
+# Selecting a browser
+
+```js
+module.exports = {
+  defaultBrowser: *BROWSER*,
+  handlers: [
+    {
+      match: ({ url }) => url.hostname.endsWith("example.org"),
+      browser: *BROWSER*,
+    },
+  ],
+};
+```
+
+### 1. Browser (or app) as a string:
+
+```js
+  // Name
+  browser: "Google Chrome" 
+```
+```js
+  // Bundle identifier (useful when the app name isn't unique)
+  browser: "com.google.Chrome" 
+```
+```js
+  // Path to application. Useful when both name and bundle id aren't unique
+  browser: "/Applications/Firefox.app" 
+```
+
+Finicky will try detect automatically if what was entered was a name, a bundle id or a path name. If you don't know what bundle id to use, see [this wiki entry](https://github.com/johnste/finicky/wiki/Troubleshooting-&-Tips#i-want-to-use-the-sourcebundleidentifier-option-but-i-dont-know-what-bundle-id-to-listen-to)
+
+### 2. You can define more options with a browser object.
+
+```js
+
+If you want to force the string type you can supply it in a browser object:
+
+```js
+  browser: {
+    name: "Google Chrome",
+    type: "appName" // Force name type. "appName", "bundleId" or "appPath",
+    openInBackground: true // or false, force opening the browser in the background
+  }
+```
+
+### 3. A browser function that returns either a browser string or object
+
+```js
+  browser: ({ url }) => url.hostname === "example.com" ? "Google Chrome" : "Firefox"
+```
+```js
+  browser: ({ urlString }) => {
+    name: "Google Chrome",
+    openInBackground: urlString.includes("facebook")
+  }
 ```
 
 # Changing requested urls
 
-# Selecting a browser
