@@ -3,7 +3,7 @@
 - [Matching urls](#matching-urls)
 - [Selecting a browser](#selecting-a-browser)
 - [Rewriting urls](#rewriting-urls)
-
+- [Example configuration](#example-configuration)
 # Matching urls
 
 ```js
@@ -143,3 +143,53 @@ The url property can either be:
   }
 ```
 
+# Example configuration
+
+```js
+module.exports = {
+  defaultBrowser: "Google Chrome",
+  options: {
+    // Hide the finicky icon from the top bar
+    hideIcon: true
+  },
+  handlers: [
+    {
+      // Open any link clicked in Slack in Safari
+      match: ({ sourceBundleIdentifier }) =>
+        sourceBundleIdentifier === "com.tinyspeck.slackmacgap",
+      browser: "Safari"
+    },
+    {
+      // You can get the path of the process that triggered Finicky (EXPERIMENTAL)
+      match: ({ sourceProcessPath }) =>
+        sourceProcessPath && sourceProcessPath.startsWith("/Applications/Slack.app"),
+      browser: "Firefox"
+    },
+    {
+      match: ["http://zombo.com"],
+      browser: {
+        name: "Google Chrome Canary",
+        // Force opening the link in the background
+        openInBackground: true
+      }
+    },
+    {
+      match: finicky.matchHostnames(["example.com"]),
+      // Opens the first running browsers in the list. If none are running, the first one will be started.
+      browser: ["Google Chrome", "Safari", "Firefox"]
+    },
+    {
+      match: ["http://example.com"],
+      // Don't open any browser for this url, effectively blocking it
+      browser: null
+    },
+    {
+      // Open links in Safari when the option key is pressed
+      // Valid keys are: shift, option, command, control, capsLock, and function.
+      // Please note that control usually opens a tooltip menu instead of visiting a link
+      match: ({ keys }) => keys.option,
+      browser: "Safari"
+    }
+  ]
+};
+```
