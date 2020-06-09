@@ -242,17 +242,12 @@ module.exports = {
 }
 ```
 ## finicky.getBattery() => { isCharging: bool, isPluggedIn: bool, chargePercentage: number } 
-Get the battery status
+Get the battery status. 
+
 ```js
 module.exports = {
-  defaultBrowser: "Google Chrome",
-  handlers: [{
-    match: ({ url, urlString }) => {
-      // Start Safari if battery is low
-      return (finicky.getBattery().chargePercentage < 50) 
-    }
-    browser: "Safari"
-  }]
+  // Use Safari as default when battery is low
+  defaultBrowser: () => finicky.getBattery().chargePercentage < 50 ? "Safari" : "Google Chrome",
 }
 ```
 
