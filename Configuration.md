@@ -1,3 +1,9 @@
+## Table of Contents
+
+- [Matching urls](#matching-urls)
+- [Selecting a browser](#selecting-a-browser)
+- [Rewriting urls](#rewriting-urls)
+
 # Matching urls
 
 ```js
