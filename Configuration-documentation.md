@@ -3,6 +3,7 @@
 - [Matching urls](#matching-urls)
 - [Selecting a browser](#selecting-a-browser)
 - [Rewriting urls](#rewriting-urls)
+- [Options](#options)
 - [Example configuration](#example-configuration)
 # Matching urls
 
@@ -141,6 +142,20 @@ The url property can either be:
       protocol: "https"
     }
   }
+```
+
+# Options
+
+```js
+module.exports = {
+  defaultBrowser: "Google Chrome",
+  options: {
+    // Hide the finicky icon from the top bar. Default: false
+    hideIcon: false, 
+    // Check for update on startup. Default: true
+    checkForUpdate: true
+  },
+};
 ```
 
 # Example configuration
