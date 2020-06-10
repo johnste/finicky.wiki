@@ -1,7 +1,5 @@
 Feel free to add your own ideas for how to use Finicky.
 
-## Rewrites
-
 ### Force https for all urls
 ```js
 {
@@ -64,8 +62,6 @@ Feel free to add your own ideas for how to use Finicky.
 }
 ```
 
-## Handlers
-
 ### Open Spotify links in Spotify app
 ```js
 {
@@ -95,10 +91,10 @@ Feel free to add your own ideas for how to use Finicky.
 handlers: [
     {
         // Open Apple Music links directly in Music.app
-        match: finicky.matchHostnames([
-            "music.apple.com",
-            "geo.music.apple.com",
-        ]),
+        match: [
+            "music.apple.com*",
+            "geo.music.apple.com*",
+        ],
         url: ({ url }) => ({
             protocol: "itmss"
         }),
