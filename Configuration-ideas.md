@@ -24,9 +24,9 @@ Feel free to add your own ideas for how to use Finicky.
 ```js
 {    
   match: "amazon.com*",
-  url: ({ url }) => ({
+  url: {
     host: "smile.amazon.com"
-  })
+  }
 }
 ```
 
