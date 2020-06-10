@@ -7,7 +7,6 @@ Feel free to add your own ideas for how to use Finicky.
 {
   match: ({ url }) => url.protocol === "http",
   url: ({ url }) => ({
-    ...url,
     protocol: "https"
   })
 }
@@ -26,9 +25,8 @@ Feel free to add your own ideas for how to use Finicky.
 ### Replace domain of urls to amazon.com with smile.amazon.com
 ```js
 {    
-  match: finicky.matchDomains(["amazon.com"]),
+  match: "amazon.com*",
   url: ({ url }) => ({
-    ...url,
     host: "smile.amazon.com"
   })
 }
@@ -71,7 +69,7 @@ Feel free to add your own ideas for how to use Finicky.
 ### Open Spotify links in Spotify app
 ```js
 {
-  match: finicky.matchDomains("open.spotify.com"),
+  match: "open.spotify.com*",
   browser: "Spotify"
 }
 ```
@@ -94,19 +92,6 @@ Feel free to add your own ideas for how to use Finicky.
 
 ### Open Apple Music links in the Music app
 ```js
-rewrite: [
-    {
-        // Rewrite Apple Music links to use `itmss` as protocol
-        match: finicky.matchHostnames([
-            "music.apple.com",
-            "geo.music.apple.com",
-        ]),
-        url: ({ url }) => ({
-            ...url,
-            protocol: "itmss"
-        }),
-    },
-],
 handlers: [
     {
         // Open Apple Music links directly in Music.app
@@ -114,6 +99,9 @@ handlers: [
             "music.apple.com",
             "geo.music.apple.com",
         ]),
+        url: ({ url }) => ({
+            protocol: "itmss"
+        }),
         browser: "Music",
     },
 ],
