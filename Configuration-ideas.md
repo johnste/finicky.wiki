@@ -4,9 +4,9 @@ Feel free to add your own ideas for how to use Finicky.
 ```js
 {
   match: ({ url }) => url.protocol === "http",
-  url: ({ url }) => ({
+  url: {
     protocol: "https"
-  })
+  }
 }
 ```
 
@@ -95,9 +95,9 @@ handlers: [
             "music.apple.com*",
             "geo.music.apple.com*",
         ],
-        url: ({ url }) => ({
+        url: {
             protocol: "itmss"
-        }),
+        },
         browser: "Music",
     },
 ],
