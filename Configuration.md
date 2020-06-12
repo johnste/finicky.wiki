@@ -154,7 +154,9 @@ module.exports = {
     // Hide the finicky icon from the top bar. Default: false
     hideIcon: false, 
     // Check for update on startup. Default: true
-    checkForUpdate: true
+    checkForUpdate: true,
+    // Override the internal list of url shortener services (these urls will be resolved before run through Finicky rule system)
+    urlShorteners: ["t.co", "spoti.fi"]
   },
 };
 ```
