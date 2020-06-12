@@ -161,6 +161,8 @@ module.exports = {
 };
 ```
 
+The default list of list can be found [here](https://github.com/johnste/finicky/blob/9ae03db0e4b25c535f6b524df409e4b28210037a/Finicky/Finicky/ShortUrlResolver.swift#L32)
+
 # Example configuration
 
 ```js
