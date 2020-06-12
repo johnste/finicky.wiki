@@ -155,13 +155,13 @@ module.exports = {
     hideIcon: false, 
     // Check for update on startup. Default: true
     checkForUpdate: true,
-    // Override the internal list of url shortener services (these urls will be resolved before run through Finicky rule system)
+    // Override the internal list of url shortener services 
     urlShorteners: ["t.co", "spoti.fi"]
   },
 };
 ```
 
-The default list of list can be found [here](https://github.com/johnste/finicky/blob/9ae03db0e4b25c535f6b524df409e4b28210037a/Finicky/Finicky/ShortUrlResolver.swift#L32)
+The default list of short url providers can be found [here](https://github.com/johnste/finicky/blob/9ae03db0e4b25c535f6b524df409e4b28210037a/Finicky/Finicky/ShortUrlResolver.swift#L32). Finicky uses this list to resolve urls to the intended destination before running them through the rule system.
 
 # Example configuration
 
