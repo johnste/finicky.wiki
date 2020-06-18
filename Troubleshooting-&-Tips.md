@@ -44,7 +44,7 @@ Target URL: `chime://meeting?pin=00000`
 
 Current configuration (not working):
 
-module.exports = {
+```module.exports = {
   defaultBrowser: "Google Chrome",
   handlers: [
         {
@@ -56,7 +56,7 @@ module.exports = {
            browser: "Amazon Chime"
         }
   ]
-};
+};```
            
 
 Problem with initial slash passed as parameter before the numeric ID, need to remove the slash.
