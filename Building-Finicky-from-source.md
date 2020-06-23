@@ -5,7 +5,7 @@ Install Xcode, Xcode command line tools and yarn and then run commands:
     cd config-api
     yarn && yarn build
     cd ../finicky/Finicky
-    xcodebuild
+    xcodebuild clean build CODE_SIGN_IDENTITY="" CODE_SIGNING_REQUIRED=NO
 ```
 
 When complete you'll find a freshly built **Finicky** app in
