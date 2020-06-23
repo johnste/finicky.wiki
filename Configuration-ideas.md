@@ -102,3 +102,20 @@ handlers: [
     },
 ],
 ```
+
+### Open Microsoft Teams links in the native app
+
+```js
+handlers: [
+    {
+      match: finicky.matchHostnames(['teams.microsoft.com']),
+      browser: 'com.microsoft.teams',
+      url({ url }) {
+        return {
+          ...url,
+          protocol: 'msteams',
+        };
+      },
+    },
+],
+```
