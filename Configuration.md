@@ -56,7 +56,7 @@ module.exports = {
   defaultBrowser: *BROWSER*,
   handlers: [
     {
-      match: ({ url }) => url.hostname.endsWith("example.org"),
+      match: ({ url }) => url.host.endsWith("example.org"),
       browser: *BROWSER*,
     },
   ],
