@@ -97,7 +97,7 @@ If you want to force the string type you can supply it in a browser object:
 ### 3. A browser function that returns either a browser string or object
 
 ```js
-  browser: ({ url }) => url.hostname === "example.com" ? "Google Chrome" : "Firefox"
+  browser: ({ url }) => url.host === "example.com" ? "Google Chrome" : "Firefox"
 ```
 ```js
   browser: ({ urlString }) => {
@@ -115,7 +115,7 @@ module.exports = {
   defaultBrowser: "Safari",
   rewrite: [
     {
-      match: ({ url }) => url.hostname.endsWith("example.org"),
+      match: ({ url }) => url.host.endsWith("example.org"),
       url: *URL*,
     },
   ],
@@ -224,7 +224,7 @@ module.exports = {
   handlers: [{
     match: ({ url, urlString }) => {
       finicky.log("Recieved url " + urlString);
-      return url.hostname === "apple.com";
+      return url.host === "apple.com";
     }
     browser: "Safari"
   }]
@@ -239,7 +239,7 @@ module.exports = {
   handlers: [{
     match: ({ url, urlString }) => {
       finicky.notify("Recieved url", urlString);
-      return url.hostname === "apple.com";
+      return url.host === "apple.com";
     }
     browser: "Safari"
   }]
