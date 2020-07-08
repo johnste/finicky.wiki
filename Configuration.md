@@ -261,7 +261,7 @@ Utility function to make it easier to match on the domain part
 module.exports = {
   defaultBrowser: "Google Chrome",
   handlers: [{
-    match: finicky.matchHostnames(["apple.com", /example\.(com|org|net)/])
+    match: finicky.matchHostnames(["apple.com", /example\.(com|org|net)/]),
     browser: "Safari"
   }]
 }
