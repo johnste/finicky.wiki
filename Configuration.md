@@ -13,17 +13,18 @@ module.exports = {
   defaultBrowser: "Google Chrome",
   rewrite: [
     {
-      match: *MATCHER*,
+      match: "example.org*",
       url: "http://example.com",
     },
   ],
   handlers: [
     {
-      match: *MATCHER*,
+      match: "apple.com*",
       browser: "Safari",
     },
   ],
 };
+
 ```
 
 ### Examples
