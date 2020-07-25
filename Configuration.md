@@ -83,8 +83,6 @@ Finicky will try detect automatically if what was entered was a name, a bundle i
 
 ### 2. You can define more options with a browser object.
 
-```js
-
 If you want to force the string type you can supply it in a browser object:
 
 ```js
