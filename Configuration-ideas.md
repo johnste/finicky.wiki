@@ -133,3 +133,13 @@ handlers: [
     },
 ],
 ```
+
+
+### Open Figma links in Figma app
+```js
+{
+  match: "https://www.figma.com/file/*",
+  browser: "Figma",
+}
+```
+
