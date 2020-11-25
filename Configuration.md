@@ -88,7 +88,7 @@ If you want to force the string type you can supply it in a browser object:
 ```js
   browser: {
     name: "Google Chrome",
-    type: "appName" // Force name type. "appName", "bundleId" or "appPath",
+    appType: "appName" // Force name type. "appName", "bundleId" or "appPath",
     openInBackground: true // or false, force opening the browser in the background
   }
 ```
