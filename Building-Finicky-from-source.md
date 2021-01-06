@@ -4,7 +4,7 @@ Install Xcode, Xcode command line tools and yarn and then run commands:
     git clone https://github.com/johnste/finicky.git
     cd config-api
     yarn && yarn build
-    cd ..
+    cd ../Finicky
     xcodebuild clean build CODE_SIGN_IDENTITY="" CODE_SIGNING_REQUIRED=NO
 ```
 
