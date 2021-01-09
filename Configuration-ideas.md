@@ -42,12 +42,8 @@ rewrite: [
         const search = url.search
           .split("&")
           .map((parameter) => parameter.split("="))
-          .filter(([key]) =>
-            removeKeysStartingWith.some(
-              (startingWith) => !key.startsWith(startingWith)
-            )
-          )
-          .filter(([key]) => removeKeys.some((removeKey) => key !== removeKey));
+          .filter(([key]) => !removeKeysStartingWith.some((startingWith) => key.startsWith(startingWith)))
+          .filter(([key]) => !removeKeys.some((removeKey) => key === removeKey));
 
         return {
           ...url,
