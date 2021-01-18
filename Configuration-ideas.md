@@ -83,8 +83,12 @@ rewrite: [
 ### Open Zoom links in Zoom app
 ```js
 {
-  match: /zoom.us\/j\//,
-  browser: "us.zoom.xos"
+    match: [
+      "zoom.us*",
+      finicky.matchDomains(/.*\zoom.us/),
+      /zoom.us\/j\//,
+    ],
+    browser: "us.zoom.xos"
 }
 ```
 
