@@ -1,11 +1,30 @@
 ## Table of Contents
 
+- [General options](#general-options)
 - [Matching urls](#matching-urls)
 - [Selecting a browser](#selecting-a-browser)
 - [Rewriting urls](#rewriting-urls)
-- [Options](#options)
 - [Example configuration](#example-configuration)
 - [Finicky API Specification](#api-specification)
+
+# General options
+
+```js
+module.exports = {
+  defaultBrowser: "Google Chrome",
+  options: {
+    // Hide the finicky icon from the top bar. Default: false
+    hideIcon: false, 
+    // Check for update on startup. Default: true
+    checkForUpdate: true,
+    // Change the internal list of url shortener services 
+    urlShorteners: (list) => [...list, "t.co", "spoti.fi"]
+  },
+};
+```
+
+The default list of short url providers can be found [here](https://github.com/johnste/finicky/blob/9ae03db0e4b25c535f6b524df409e4b28210037a/Finicky/Finicky/ShortUrlResolver.swift#L32). Finicky uses this list to resolve urls to the intended destination before running them through the rule system.
+
 # Matching urls
 
 ```js
@@ -166,24 +185,6 @@ The url property can either be:
     }
   }
 ```
-
-# Options
-
-```js
-module.exports = {
-  defaultBrowser: "Google Chrome",
-  options: {
-    // Hide the finicky icon from the top bar. Default: false
-    hideIcon: false, 
-    // Check for update on startup. Default: true
-    checkForUpdate: true,
-    // Change the internal list of url shortener services 
-    urlShorteners: (list) => [...list, "t.co", "spoti.fi"]
-  },
-};
-```
-
-The default list of short url providers can be found [here](https://github.com/johnste/finicky/blob/9ae03db0e4b25c535f6b524df409e4b28210037a/Finicky/Finicky/ShortUrlResolver.swift#L32). Finicky uses this list to resolve urls to the intended destination before running them through the rule system.
 
 # Example configuration
 
