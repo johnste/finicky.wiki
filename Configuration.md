@@ -277,16 +277,13 @@ module.exports = {
 }
 ```
 
-## finicky.getKeys() => { key: boolean }
-Get the pressed status of keyboard modifier keys.
+## finicky.getKeys() => { key: bool }
+Get the pressed status of keyboard modifier keys. Available keys are "control", "function", "shift", "option", "command", "capsLock"
 
  ```js
 if (finicky.getKeys().command) { 
   finicky.log("Command is pressed")
 }
-```
-
-Available keys are "control", "function", "shift", "option", "command", "capsLock"
 ```
 
 ## finicky.matchHostnames(matchers: string | RegExp | (string | RegExp)[]) => bool
