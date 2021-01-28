@@ -279,7 +279,7 @@ module.exports = {
 
 ## finicky.getKeys() => { key: boolean }
 Get the pressed status of keyboard modifier keys.
-Example
+
  ```js
 if (finicky.getKeys().command) { 
   finicky.log("Command is pressed")
