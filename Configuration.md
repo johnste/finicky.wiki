@@ -138,7 +138,7 @@ module.exports = {
   rewrite: [
     {
       match: ({ url }) => url.host.endsWith("example.org"),
-      url: *URL*,
+      url: "https://gitlab.com",
     },
   ],
 };
