@@ -230,7 +230,7 @@ module.exports = {
       // Open links in Safari when the option key is pressed
       // Valid keys are: shift, option, command, control, capsLock, and function.
       // Please note that control usually opens a tooltip menu instead of visiting a link
-      match: ({ keys }) => keys.option,
+      match: () => finicky.getKeys().option,
       browser: "Safari"
     }
   ]
