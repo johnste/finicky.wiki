@@ -18,7 +18,7 @@ module.exports = {
     // Check for update on startup. Default: true
     checkForUpdate: true,
     // Change the internal list of url shortener services 
-    urlShorteners: (list) => [...list, "t.co", "spoti.fi"]
+    urlShorteners: (list) => [...list, "custom.urlshortener.com"]
   },
 };
 ```
