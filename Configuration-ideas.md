@@ -23,7 +23,7 @@ Feel free to add your own ideas for how to use Finicky.
 ### Replace domain of urls to amazon.com with smile.amazon.com
 ```js
 {    
-  match: "amazon.com*",
+  match: "amazon.com/*",
   url: {
     host: "smile.amazon.com"
   }
