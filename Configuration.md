@@ -54,11 +54,11 @@ The full parameter description for functions is available [here](https://github.
 
 ```js
 module.exports = {
-  defaultBrowser: *BROWSER*,
+  defaultBrowser: "Safari",
   handlers: [
     {
       match: ({ url }) => url.host.endsWith("example.org"),
-      browser: *BROWSER*,
+      browser: "Firefox",
     },
   ],
 };
@@ -93,7 +93,7 @@ If you want to force the string type you can supply it in a browser object:
   }
 ```
 
-From [Finicky 3.1](https://github.com/johnste/finicky/releases/tag/v3.1.0), you can specify a profile to activate when using Chrome or Brave browsers.
+From [Finicky 3.2](https://github.com/johnste/finicky/releases/tag/v3.2.0), you can specify a profile to activate when using Chrome, Brave, Edge or Vivaldi as your browser.
 
 ```js
 {
