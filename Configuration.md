@@ -5,7 +5,7 @@
 - [Rewriting urls](#rewriting-urls)
 - [Options](#options)
 - [Example configuration](#example-configuration)
-- [API Specification](#api-specification)
+- [Finicky API Specification](#api-specification)
 # Matching urls
 
 ```js
@@ -274,6 +274,23 @@ Get the battery status.
 module.exports = {
   // Use Safari as default when battery is low
   defaultBrowser: () => finicky.getBattery().chargePercentage < 50 ? "Safari" : "Google Chrome",
+}
+```
+
+## finicky.getKeys()
+Get the pressed status of keyboard modifier keys
+Example
+ ```js
+if (finicky.getKeys().command) { 
+  finicky.log("Command is pressed")
+}
+{ 
+  "control": false,
+  "function": false,
+  "shift": false,
+  "option": false,
+  "command": true, 
+  "capsLock": false
 }
 ```
 
