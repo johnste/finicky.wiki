@@ -277,25 +277,20 @@ module.exports = {
 }
 ```
 
-## finicky.getKeys()
-Get the pressed status of keyboard modifier keys
+## finicky.getKeys() => { key: boolean }
+Get the pressed status of keyboard modifier keys.
 Example
  ```js
 if (finicky.getKeys().command) { 
   finicky.log("Command is pressed")
 }
-{ 
-  "control": false,
-  "function": false,
-  "shift": false,
-  "option": false,
-  "command": true, 
-  "capsLock": false
-}
+```
+
+Available keys are "control", "function", "shift", "option", "command", "capsLock"
 ```
 
 ## finicky.matchHostnames(matchers: string | RegExp | (string | RegExp)[]) => bool
-Utility function to make it easier to match on the domain part 
+Utility function to make it easier to match on the domain/hostnames part 
 ```js
 module.exports = {
   defaultBrowser: "Google Chrome",
