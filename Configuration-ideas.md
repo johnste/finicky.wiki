@@ -75,7 +75,7 @@ rewrite: [
 ### Open Spotify links in Spotify app
 ```js
 {
-  match: "open.spotify.com*",
+  match: "open.spotify.com/*",
   browser: "Spotify"
 }
 ```
@@ -84,7 +84,7 @@ rewrite: [
 ```js
 {
     match: [
-      "zoom.us*",
+      "zoom.us/*",
       finicky.matchDomains(/.*\zoom.us/),
       /zoom.us\/j\//,
     ],
