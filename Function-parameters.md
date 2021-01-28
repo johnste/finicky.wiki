@@ -16,7 +16,7 @@ Matcher, browser and url function callback all accept the same options object as
     "port": 3000,
     "hash": "hash"
   },  
-  "keys": { // Status of modifier keys on keyboard. 
+  "keys": { // DEPRECATED, replaced by finicky.getKeys – Status of modifier keys on keyboard. 
     "control": false,
     "function": false,
     "shift": false,
