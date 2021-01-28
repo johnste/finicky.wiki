@@ -177,8 +177,8 @@ module.exports = {
     hideIcon: false, 
     // Check for update on startup. Default: true
     checkForUpdate: true,
-    // Override the internal list of url shortener services 
-    urlShorteners: ["t.co", "spoti.fi"]
+    // Change the internal list of url shortener services 
+    urlShorteners: (list) => [...list, "t.co", "spoti.fi"]
   },
 };
 ```
