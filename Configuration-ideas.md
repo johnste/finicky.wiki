@@ -143,3 +143,19 @@ handlers: [
 }
 ```
 
+### Skip vk.com link tracking (vk.com/away.php)
+```js
+{
+  match: /vk\.com\/away.php/,
+  url({ url }) {
+    const match = url.search.match(/to=(.+)/)
+    
+    if (!match) {
+      return url
+    }
+    
+    return decodeURIComponent(decodeURIComponent(match[1]))
+  },
+}
+```
+
