@@ -20,6 +20,14 @@ Feel free to add your own ideas for how to use Finicky.
 }
 ```
 
+### Open links of example.com including 'Finicky' in the path
+```js
+{
+  match: ({ url }) => url.host.includes("example.com") && url.pathname.includes("Finicky"),
+  browser: "us.zoom.xos"
+}
+```
+
 ### Replace domain of urls to amazon.com with smile.amazon.com
 ```js
 {    
@@ -89,14 +97,6 @@ rewrite: [
       /zoom.us\/j\//,
     ],
     browser: "us.zoom.xos"
-}
-```
-
-### Open links of example.com including 'Finicky' in the path
-```js
-{
-  match: ({ url }) => url.host.includes("example.com") && url.pathname.includes("Finicky"),
-  browser: "us.zoom.xos"
 }
 ```
 
