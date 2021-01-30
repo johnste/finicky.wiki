@@ -238,14 +238,14 @@ module.exports = {
   handlers: [
     {
       // Open any link clicked in Slack in Safari
-      match: ({ sourceBundleIdentifier }) =>
-        sourceBundleIdentifier === "com.tinyspeck.slackmacgap",
+      match: ({ opener }) =>
+        opener.bundleId === "com.tinyspeck.slackmacgap",
       browser: "Safari"
     },
     {
       // You can get the path of the process that triggered Finicky (EXPERIMENTAL)
-      match: ({ sourceProcessPath }) =>
-        sourceProcessPath && sourceProcessPath.startsWith("/Applications/Slack.app"),
+      match: ({ opener }) =>
+        opener.path && opener.path.startsWith("/Applications/Slack.app"),
       browser: "Firefox"
     },
     {
