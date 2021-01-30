@@ -204,7 +204,13 @@ Matcher, browser and url function callback all accept the same options object as
     "password": "password",
     "port": 3000,
     "hash": "hash"
-  },  
+  },
+  "opener": {
+    "pid": 1337,
+    "path": "/Users/user/Applications/Example.app",
+    "bundleId": "com.example.app",
+    "name": "Example app"
+  },
   "keys": { // DEPRECATED, replaced by finicky.getKeys – Status of modifier keys on keyboard. 
     "control": false,
     "function": false,
@@ -213,8 +219,8 @@ Matcher, browser and url function callback all accept the same options object as
     "command": false,
     "capsLock": false
   },
-  "sourceBundleIdentifier": "net.kassett.finicky", // The bundle identifier of the application that triggered the URL to be opened. Does not work for all apps, in which case it will be null.
-  "sourceProcessPath": "/Applications/Finicky.app" // The path of the application that triggered. Does not work for all apps, in which case it will be null.
+  "sourceBundleIdentifier": "net.kassett.finicky", // DEPRECATED, use opener.bundleId instead
+  "sourceProcessPath": "/Applications/Finicky.app" // DEPRECATED, use opener.path instead
 }
 ```
 
