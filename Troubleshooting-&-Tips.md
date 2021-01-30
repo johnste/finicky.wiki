@@ -1,4 +1,4 @@
-## I want to use the `sourceBundleidentifier` option, but I don't know what bundle id to listen to.
+## I want to use the `opener.bundleId` option, but I don't know what bundle id to listen to.
 
 You can add a matcher (save it as the first one to be sure) that will log out the source bundle identifier as a notification message or a log message. Example:
 
@@ -6,9 +6,9 @@ You can add a matcher (save it as the first one to be sure) that will log out th
 module.exports = {
   // ...
   handlers: [ {
-    match: ({ sourceBundleIdentifier }) => {
-      finicky.notify(sourceBundleIdentifier);
-      finicky.log(sourceBundleIdentifier);
+    match: ({ opener }) => {
+      finicky.notify(opener.bundleId);
+      finicky.log(opener.bundleId);
     },
     browser: "Google Chrome",
   }]
