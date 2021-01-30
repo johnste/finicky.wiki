@@ -19,6 +19,15 @@ Feel free to add your own ideas for how to use Finicky.
     browser: "Google Chrome"
 }
 ```
+or
+```js
+{
+    // Open any link clicked in Mail & Outlook in Google Chrome
+    match: ({ opener }) =>
+     ["Mail","Microsoft Outlook"].includes(opener.name),
+    browser: "Google Chrome"
+}
+```
 
 ### Open links of example.com including 'Finicky' in the path
 ```js
