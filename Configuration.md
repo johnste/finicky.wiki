@@ -271,7 +271,7 @@ module.exports = {
 
 # API specification
 
-## finicky.log(message: string)
+### finicky.log(message: string)
 Logs a string to the finicky console
 ```js
 module.exports = {
@@ -286,7 +286,7 @@ module.exports = {
 }
 ```
 
-## finicky.notify(title: string, subtitle: string)
+### finicky.notify(title: string, subtitle: string)
 Display a notification
 ```js
 module.exports = {
@@ -300,7 +300,7 @@ module.exports = {
   }]
 }
 ```
-## finicky.getBattery() => { isCharging: bool, isPluggedIn: bool, chargePercentage: number } 
+### finicky.getBattery() => { isCharging: bool, isPluggedIn: bool, chargePercentage: number } 
 Get the battery status. 
 
 ```js
@@ -310,7 +310,7 @@ module.exports = {
 }
 ```
 
-## finicky.getKeys() => { key: bool }
+### finicky.getKeys() => { key: bool }
 Get the pressed status of keyboard modifier keys. Available keys are "control", "function", "shift", "option", "command", "capsLock"
 
  ```js
@@ -319,7 +319,16 @@ if (finicky.getKeys().command) {
 }
 ```
 
-## finicky.matchHostnames(matchers: string | RegExp | (string | RegExp)[]) => bool
+
+### finicky.getSystemInfo() => { localizedName: string, name: string }
+Get the pressed status of keyboard modifier keys. Available keys are "control", "function", "shift", "option", "command", "capsLock"
+
+ ```js
+finicky.getSystemInfo() // returns {"localizedName":"John’s Mac mini","name":"Johns-Mac-mini.local"}
+```
+
+
+### finicky.matchHostnames(matchers: string | RegExp | (string | RegExp)[]) => bool
 Utility function to make it easier to match on the domain/hostnames part 
 ```js
 module.exports = {
