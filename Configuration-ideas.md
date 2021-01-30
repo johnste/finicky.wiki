@@ -14,8 +14,8 @@ Feel free to add your own ideas for how to use Finicky.
 ```js
 {
     // Open any link clicked in Mail & Outlook in Google Chrome
-    match: ({ sourceBundleIdentifier }) =>
-     ["com.apple.mail","com.microsoft.Outlook"].includes(sourceBundleIdentifier),
+    match: ({ opener }) =>
+     ["com.apple.mail","com.microsoft.Outlook"].includes(opener.bundleId),
     browser: "Google Chrome"
 }
 ```
