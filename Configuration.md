@@ -101,7 +101,7 @@ module.exports = {
   browser: "/Applications/Firefox.app" 
 ```
 
-Finicky will try detect automatically if what was entered was a name, a bundle id or a path name. If you don't know what bundle id to use, see [this wiki entry](https://github.com/johnste/finicky/wiki/Troubleshooting-&-Tips#i-want-to-use-the-sourcebundleidentifier-option-but-i-dont-know-what-bundle-id-to-listen-to)
+Finicky will try detect automatically if what was entered was a name, a bundle id or a path name. If you don't know what bundle id to use, see [this wiki entry](https://github.com/johnste/finicky/wiki/Troubleshooting-&-Tips#i-want-to-use-the-openerbundleid-option-but-i-dont-know-what-bundle-id-to-listen-to)
 
 ### 2. You can define more options with a browser object.
 
