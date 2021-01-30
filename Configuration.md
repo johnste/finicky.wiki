@@ -321,7 +321,7 @@ if (finicky.getKeys().command) {
 
 
 ### finicky.getSystemInfo() => { localizedName: string, name: string }
-Get the pressed status of keyboard modifier keys. Available keys are "control", "function", "shift", "option", "command", "capsLock"
+Get system information
 
  ```js
 finicky.getSystemInfo() // returns {"localizedName":"John’s Mac mini","name":"Johns-Mac-mini.local"}
