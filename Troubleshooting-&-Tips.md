@@ -16,12 +16,17 @@ Please see [this issue](https://github.com/johnste/finicky/issues/153) for an ex
 
 Add a url rewrite handler like this and it will output the full object to the finicky console.
 ```js
-{
-  match(all) {
-    finicky.log(JSON.stringify(all, null, 2));
-    return false;
-  },
-  url: ({ url }) => url,
-}
+module.exports = {
+    defaultBrowser: "Safari",
+    rewrite: [
+        {
+            match(all) {
+                finicky.log(JSON.stringify(all, null, 2));
+                return false;
+            },
+            url: ({ url }) => url,
+        },
+    ],
+};
 ```
 
