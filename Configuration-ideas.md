@@ -85,7 +85,8 @@ rewrite: [
    url: ({ url }) => ({
       ...url,
       protocol: "trello"
-   })
+   }),
+   browser: "Trello"
 }
 ```
 
