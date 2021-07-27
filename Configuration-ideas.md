@@ -169,3 +169,15 @@ handlers: [
 }
 ```
 
+### Match multiple conditions
+
+For example, you may want to only open matching URLs in a specific browser when opening those URLs from within a particular application. In that case, you need to match on both the `opener` and the `url`:
+```js
+    handlers: [
+      {
+        // Open Google Drive in Firefox if opened from Slack
+        match: ({ opener, url }) => opener.bundleId === "com.tinyspeck.slackmacgap" && url.host.includes("drive.google.com"),
+        browser: "Firefox"
+      }
+    ]
+```
