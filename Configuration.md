@@ -301,7 +301,7 @@ module.exports = {
   defaultBrowser: "Google Chrome",
   handlers: [{
     match: ({ url, urlString }) => {
-      finicky.notify("Recieved url", urlString);
+      finicky.notify("Received URL", urlString);
       return url.host === "apple.com";
     }
     browser: "Safari"
