@@ -187,7 +187,7 @@ For example, you may want to only open matching URLs in a specific browser when 
 ```js
     module.exports = 
     {
-      defaultBrowser: "Firefox",
+      defaultBrowser: "your-favorite-browser",
       handlers: [
 		{
                   match: ({ url }) => url.host.includes("jitsi.your-selfhosted-server.com") || 
