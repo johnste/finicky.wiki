@@ -101,7 +101,7 @@ handlers: [{
 
 ```js
 handlers: [{
-    match: "open.spotify.com/*",
+    match: finicky.matchDomains("open.spotify.com"),
     browser: "Spotify"
 }]
 ```
