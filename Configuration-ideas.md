@@ -110,11 +110,7 @@ handlers: [{
 
 ```js
 handlers: [{
-    match: [
-        "zoom.us/j/*",
-        finicky.matchDomains(/.*\zoom.us\/j/),
-        /zoom.us\/j\//,
-    ],
+    match: /\.zoom.us\/j\//,
     browser: "us.zoom.xos"
 }]
 ```
