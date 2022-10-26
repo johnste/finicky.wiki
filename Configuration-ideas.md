@@ -39,7 +39,7 @@ handlers: [{
 handlers: [{
     match: ({url}) =>
         url.host.includes("example.com") && url.pathname.includes("Finicky"),
-    browser: "us.zoom.xos"
+    browser: "Firefox"
 }]
 ```
 
@@ -109,9 +109,11 @@ handlers: [{
 ### Open Zoom links in Zoom app with or without password 
 
 ```js
+module.exports = {
   handlers: [{
     match: /zoom\.us\/join/,
     browser: "us.zoom.xos"
+  } ],
   }],
   rewrite: [{
     match: ({
@@ -120,9 +122,8 @@ handlers: [{
     url({
       url
     }) {
-      const ur = Object.assign({}, url);
       try {
-        var pass = '&pwd=' + ur.search.match(/pwd=(\w*)/)[1];
+        var pass = '&pwd=' + url.search.match(/pwd=(\w*)/)[1];
       } catch {
         var pass = ""
       }
@@ -134,7 +135,6 @@ handlers: [{
       }
     }
   }]
-};
 ```
 
 ### Open Apple Music links in the Music app
