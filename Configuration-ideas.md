@@ -106,13 +106,35 @@ handlers: [{
 }]
 ```
 
-### Open Zoom links in Zoom app
+### Open Zoom links in Zoom app with or without password 
 
 ```js
-handlers: [{
-    match: /\.zoom.us\/j\//,
+  handlers: [{
+    match: /zoom\.us\/join/,
     browser: "us.zoom.xos"
-}]
+  }],
+  rewrite: [{
+    match: ({
+      url
+    }) => url.host.includes("zoom.us") && url.pathname.includes("/j/"),
+    url({
+      url
+    }) {
+      const ur = Object.assign({}, url);
+      try {
+        var pass = '&pwd=' + ur.search.match(/pwd=(\w*)/)[1];
+      } catch {
+        var pass = ""
+      }
+      var conf = 'confno=' + url.pathname.match(/\/j\/(\d+)/)[1];
+      return {
+        search: conf + pass,
+        pathname: '/join',
+        protocol: "zoommtg"
+      }
+    }
+  }]
+};
 ```
 
 ### Open Apple Music links in the Music app
