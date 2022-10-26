@@ -109,7 +109,6 @@ handlers: [{
 ### Open Zoom links in Zoom app with or without password 
 
 ```js
-module.exports = {
   handlers: [{
     match: /zoom\.us\/join/,
     browser: "us.zoom.xos"
