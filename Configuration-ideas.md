@@ -215,3 +215,20 @@ handlers: [{
     browser: "/Applications/Jitsi\ Meet.app"
 }]
 ```
+
+### Open links clicked in Telegram in specific Profile in Edge
+
+Save following AppleScript as Application with name edge-profile-1 
+```AppleScript
+on open location input
+	do shell script "/Applications/Microsoft\\ Edge.app/Contents/MacOS/Microsoft\\ Edge --profile-directory=\"Profile 1\" '" & input & "'"
+end open location
+```
+
+Than use it as browser
+```js
+{
+    match: ({opener}) => ["Telegram"].includes(opener.name),
+    browser: 'com.apple.ScriptEditor.id.edge-profile-1'
+}
+```
