@@ -232,3 +232,30 @@ Than use it as browser
     browser: 'com.apple.ScriptEditor.id.edge-profile-1'
 }
 ```
+
+### Open installed desktop applications instead of web apps
+This example assumes you have installed Figma, Linear, and Slite desktop apps. But you can make it work with any other app.
+
+#### Requirements
+
+- install the targeted apps you want to support,
+- check their URL schemes with:
+```sh
+defaults read /Applications/THE_APP.app/Contents/Info.plist CFBundleURLTypes
+```
+
+#### finicky Configuration
+```js
+handlers: [{
+  match: ({url}) => !url.protocol.match(/^https?$/),
+  browser: "Finder"
+}],
+
+rewrite: [{
+  match: ({url}) => url.host.split('.').some((c) => ['figma', 'linear', 'slite'].includes(c)),
+  url: ({url}) => {
+    const protocol = url.host.match(/([\w\.]*?)(\w+)\.\w\w\w?$/)[2];
+    return {...url, protocol };
+  }
+}]
+```
