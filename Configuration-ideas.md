@@ -254,8 +254,12 @@ handlers: [{
 rewrite: [{
   match: ({url}) => url.host.split('.').some((c) => ['figma', 'linear', 'slite'].includes(c)),
   url: ({url}) => {
-    const protocol = url.host.match(/([\w\.]*?)(\w+)\.\w\w\w?$/)[2];
-    return {...url, protocol };
+    const protocol = url.host.match(/\.?(\w+)\.\w\w\w?$/)[1];
+    const exceptions = { 'linear': ['uploads.linear.app'] };
+    if (!exceptions[protocol].includes(url.host)) {
+      return {...url, protocol };
+    }
+    return url;
   }
 }]
 ```
