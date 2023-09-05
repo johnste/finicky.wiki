@@ -263,3 +263,13 @@ rewrite: [{
   }
 }]
 ```
+
+### Open Discord links in Discord app
+
+```js
+handlers: [{
+  match: "https://discord.com/*",
+  url: { protocol: "discord" },
+  browser: "Discord",
+}]
+```
