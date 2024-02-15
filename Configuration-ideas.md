@@ -273,3 +273,12 @@ handlers: [{
   browser: "Discord",
 }]
 ```
+
+### Jump to #report on Spamcop pages
+
+```js
+rewrite: [{
+  match: finicky.matchHostnames("www.spamcop.net"),
+  url: { hash: "report" }
+}]
+```
