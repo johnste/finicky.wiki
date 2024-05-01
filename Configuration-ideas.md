@@ -282,3 +282,43 @@ rewrite: [{
   url: { hash: "report" }
 }]
 ```
+
+### Rewrite TikTok videos to random Proxitok proxies to avoid creating TikTok user
+
+```js
+rewrite: [{
+  // Redirect Tiktok video links to use Proxitok public proxies
+  match: ({ url }) => (url.host.endsWith("tiktok.com") && url.pathname.startsWith('/@')) || url.host.endsWith("vm.tiktok.com"),
+  url: ({ url }) => {
+    // See more https://github.com/pablouser1/ProxiTok/wiki/Public-instances
+    const selectRandomTikTokProxy = () => {
+      const TIKTOK_PROXIES = [
+        "proxitok.pabloferreiro.es", // Official
+        "proxitok.pussthecat.org",
+        "tok.habedieeh.re",
+        "proxitok.esmailelbob.xyz",
+        "proxitok.privacydev.net",
+        "tok.artemislena.eu",
+        "tok.adminforge.de",
+        "tt.vern.cc",
+        "cringe.whatever.social",
+        "proxitok.lunar.icu",
+        "proxitok.privacy.com.de",
+        "cringe.seitan-ayoub.lol",
+        "cringe.datura.network",
+        "tt.opnxng.com",
+        "tiktok.wpme.pl",
+        "proxitok.r4fo.com",
+        "proxitok.belloworld.it",
+      ]
+      return TIKTOK_PROXIES[Math.floor(Math.random() * TIKTOK_PROXIES.length)]
+    }
+    return {
+      protocol: "https",
+      host: selectRandomTikTokProxy(),
+      // Prepend pathname with /@placeholder/video to match ProkiTok urls
+      pathname: (url.pathname.startsWith('/@') ? url.pathname : `/@placeholder/video${url.pathname}`)
+    }
+  }
+]}
+```
