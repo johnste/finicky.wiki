@@ -112,7 +112,6 @@ handlers: [{
   handlers: [{
     match: /zoom\.us\/join/,
     browser: "us.zoom.xos"
-  } ],
   }],
   rewrite: [{
     match: ({
