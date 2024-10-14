@@ -445,3 +445,41 @@ module.exports = {
   ],
 }
 ```
+
+### Open link in browser selector like Browserosaurus
+
+On occasions, it's not possible to select a browser programmatically, it's useful to open a browser selector. Since there's [none](https://github.com/johnste/finicky/issues/5) yet in Finicky, it's possible to use [Browserosaurus](https://github.com/will-stone/browserosaurus).
+
+Example with slack login URLs, e.g. when adding a Workspace from the app :
+
+```javascript
+const browsers = {
+  personal: {
+    name: 'org.mozilla.firefox',
+    openInBackground: false,
+  },
+  work: {
+    name: 'com.google.Chrome',
+    openInBackground: false,
+  },
+  selector: {
+    name: 'com.browserosaurus',
+    openInBackground: false,
+  }
+}
+
+module.exports = {
+  handlers = [
+    {
+      // Select browser when slack wants to login
+      // https://app.slack.com/ssb/add?s=1&v=4.41.90&ssb_vid=.<hex id>&ssb_instance_id=<UUID>
+      match: [
+        "app.slack.com/ssb/*"
+      ],
+      browser: browsers.selector,
+    },
+  ]
+}
+```
+
+Browserosaurus lists all apps that can handle links Slack, Spotify, Zoom, etc. however they can be sorted in the preferences.
