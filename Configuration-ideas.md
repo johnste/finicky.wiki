@@ -325,7 +325,7 @@ rewrite: [{
 ### Open Slack link in Slack App
 
 ```javascript
-// Based on opalelement's answer https://github.com/johnste/finicky/issues/96#issuecomment-844571182
+// Based on @opalelement's answer https://github.com/johnste/finicky/issues/96#issuecomment-844571182
 // Team ID can be found in the browser URL : https://slack.com/help/articles/221769328-Locate-your-Slack-URL-or-ID
 // Free, Pro, and Business+ plans => Team or workspace ID starts with a T in https://app.slack.com/client/TXXXXXXX/CXXXXXXX
 // Enterprise grid plans => Org ID starts with an E in https://app.slack.com/client/EXXXXXXX/CXXXXXXX
@@ -436,6 +436,7 @@ module.exports = {
     },
     {
       // Optional. If these work url cannot be converted, open them is work browser
+      // Login in work workspace unfortunately lands on the personal browser, just copy the link to the work browser
       match: Object.keys(workSlackTeamMapping).map(subdomain =>
         finicky.matchDomains(subdomain + ".slack.com")
       ),
