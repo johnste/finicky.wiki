@@ -329,10 +329,19 @@ rewrite: [{
 // Team ID can be found in the browser URL : https://slack.com/help/articles/221769328-Locate-your-Slack-URL-or-ID
 // Free, Pro, and Business+ plans => Team or workspace ID starts with a T in https://app.slack.com/client/TXXXXXXX/CXXXXXXX
 // Enterprise grid plans => Org ID starts with an E in https://app.slack.com/client/EXXXXXXX/CXXXXXXX
-const teamsMapping = {
-  // 'subdomain': 'TXXXXXXX'
-  // 'acmecorp.enterprise': 'EXXXXXXX'
-  // 'acmecorp': 'EXXXXXXX'
+const workSlackTeamMapping = {
+  // 'subdomain': 'TXXXXXXX',
+  // 'acmecorp.enterprise': 'EXXXXXXX',
+  // 'acmecorp': 'EXXXXXXX',
+}
+
+const personalSlackMapping = {
+  // personal slacks
+}
+
+const slackSubdomainMapping = {
+  ...workSlackTeamMapping,
+  ...personalSlackMapping,
 }
 
 const slackRewriter = {
@@ -345,14 +354,14 @@ const slackRewriter = {
 
     let team, patterns = {}
     if (subdomain != 'app') {
-      if (!Object.keys(teamsMapping).includes(subdomain)) {
+      if (!Object.keys(slackSubdomainMapping).includes(subdomain)) {
         finicky.log(
           `No Slack team ID found for ${url.host}`,
           `Add a correct team ID to ~/.finicky.js to allow direct linking to Slack.`
         )
         return url
       }
-      team = teamsMapping[subdomain]
+      team = slackSubdomainMapping[subdomain]
 
       if (subdomain.slice(-11) == '.enterprise') {
         patterns = {
@@ -426,15 +435,12 @@ module.exports = {
       browser: 'Slack',
     },
     {
-      // if these work url cannot be converted, open them is work browser
-      match: [
-        finicky.matchDomains("acmecorp.slack.com"),
-        finicky.matchDomains("acmecorp.enterprise.slack.com"),
-        finicky.matchDomains("subdomain.slack.com"),
-      ],
-      browser: browsers.work
+      // Optional. If these work url cannot be converted, open them is work browser
+      match: Object.keys(workSlackTeamMapping).map(subdomain =>
+        finicky.matchDomains(subdomain + ".slack.com")
+      ),
+      browser: 'Chrome' // you work browser
     },
   ],
 }
-
 ```
