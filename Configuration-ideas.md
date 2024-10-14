@@ -332,6 +332,7 @@ rewrite: [{
 const teamsMapping = {
   // 'subdomain': 'TXXXXXXX'
   // 'acmecorp.enterprise': 'EXXXXXXX'
+  // 'acmecorp': 'EXXXXXXX'
 }
 
 const slackRewriter = {
@@ -423,6 +424,15 @@ module.exports = {
     {
       match: ({ url }) => url.protocol === "slack",
       browser: 'Slack',
+    },
+    {
+      // if these work url cannot be converted, open them is work browser
+      match: [
+        finicky.matchDomains("acmecorp.slack.com"),
+        finicky.matchDomains("acmecorp.enterprise.slack.com"),
+        finicky.matchDomains("subdomain.slack.com"),
+      ],
+      browser: browsers.work
     },
   ],
 }
