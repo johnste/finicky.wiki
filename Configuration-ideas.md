@@ -217,18 +217,15 @@ handlers: [{
 
 ### Open links clicked in Telegram in specific Profile in Edge
 
-Save following AppleScript as Application with name edge-profile-1 
-```AppleScript
-on open location input
-	do shell script "/Applications/Microsoft\\ Edge.app/Contents/MacOS/Microsoft\\ Edge --profile-directory=\"Profile 1\" '" & input & "'"
-end open location
-```
+Since [3.2.0](https://github.com/johnste/finicky/releases/tag/v3.2.0), you can specify the browser profile as an option. 
 
-Than use it as browser
 ```js
 {
     match: ({opener}) => ["Telegram"].includes(opener.name),
-    browser: 'com.apple.ScriptEditor.id.edge-profile-1'
+    browser: {
+        name: "Microsoft Edge",
+        profile: "Profile 1",
+    };
 }
 ```
 
