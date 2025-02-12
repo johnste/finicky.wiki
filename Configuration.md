@@ -136,6 +136,14 @@ From [Finicky 3.2](https://github.com/johnste/finicky/releases/tag/v3.2.0), you 
 
 The profile name you supply to Finicky must match the folder name of the profile. For Chrome, the folders are located at ~/Library/Application Support/Google/Chrome. Folder names are called "Profile 1", "Profile 2", etc.
 
+You can list the profiles with there names via following shell snippet:
+```bash
+for profile in ~/Library/Application\ Support/Google/Chrome/Profile*; do                     
+    echo "$profile: $(jq .profile.name "$profile/Preferences")"                   
+done
+```
+
+
 ⚠️ Please note ⚠️ If you supply a folder name of a profile that does not exist, e.g. "Avocado", Chrome and Brave will create a new profile using that folder name. This appears to work pretty well, but I would advise against this since there is a risk corrupt your Chrome configuration. In the future, I want to add some verification to avoid this possibility, so it might stop working.
 
 ### 3. A browser function that returns either a browser string or object
