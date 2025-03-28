@@ -1,1 +1,0 @@
-Moved to https://github.com/johnste/finicky/wiki/Configuration#parameters
