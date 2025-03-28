@@ -5,7 +5,7 @@ Finicky is a macOS application that allows you to customize how URLs are opened 
 
 ## 2. Configuration
 
-### 2.a. Setting Up Your Config File
+### Setting Up Your Config File
 Finicky looks for its configuration file in several locations (in order of preference):
 - `~/.finicky.js` or `~/.finicky.ts`
 - `~/.config/finicky.js` or `~/.config/finicky.ts`
@@ -17,7 +17,7 @@ The simplest approach is to create a `.finicky.js` file in your home directory:
 touch ~/.finicky.js
 ```
 
-### 2.b. Basic Configuration
+### Basic Configuration
 Here's a minimal configuration to get you started:
 
 ```javascript
