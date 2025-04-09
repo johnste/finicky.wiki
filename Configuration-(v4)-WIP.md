@@ -1,4 +1,4 @@
-🚧 *WIP* 🚧
+ℹ️ Finicky v4 is new, and this page might contain mistakes. If you notice one, please edit the page or let the developer know by opening an issue, creating a discussion or reaching out in other ways.
 
 ## Table of Contents
 
@@ -6,35 +6,22 @@
 - [Matching urls](#matching-urls)
 - [Selecting a browser](#selecting-a-browser)
 - [Rewriting urls](#rewriting-urls)
-- [Parameters](#parameters)
-- [Example configuration](#example-configuration)
-- [Finicky API Specification](#api-specification)
+- [Type checking](#type-checking)
+- [Function Parameters](#function-parameters)
+- [Utility Functions](#utility-functions)
+- [Complete Example Configuration](#complete-example-configuration)
 
 # General options
 
 ```js
-module.exports = {
+export default {
   defaultBrowser: "Google Chrome",
   options: {
-    // Hide the finicky icon from the top bar. Default: false
-    hideIcon: false, 
-    // Check for update on startup. Default: true
+    // Check for updates. Default: true
     checkForUpdate: true,
-    // Change the internal list of url shortener services. Default: undefined
-    urlShorteners: (list) => [...list, "custom.urlshortener.com"],
-    // Log every request with basic information to console. Default: false
-    logRequests: false
+    // Log every request to file. Default: false
+    logRequests: false,
   },
-};
-```
-
-The default list of short url providers can be found [here](https://github.com/johnste/finicky/blob/9ae03db0e4b25c535f6b524df409e4b28210037a/Finicky/Finicky/ShortUrlResolver.swift#L32). Finicky uses this list to resolve urls to the intended destination before running them through the rule system.
-
-# Matching urls
-
-```js
-module.exports = {
-  defaultBrowser: "Google Chrome",
   rewrite: [
     {
       match: "example.org/*",
@@ -48,312 +35,295 @@ module.exports = {
     },
   ],
 };
-
 ```
 
-### Examples
+# Matching urls
 
-A handler or url rewrite always needs a matcher to match the incoming url. There are a couple of different ways to match a url:
+URL matching is a core feature of Finicky that allows you to route different URLs to different browsers or rewrite them. Here are the different ways to match URLs:
+
+### Matching Methods
+
+1. **String matching with wildcards**:
 
 ```js
-  // Only matches that exact url
-  match: "http://example.com/path?query" 
-```
-```js
-  // Matches anything the Regular Expression matches
-  match: /^https?:\/\/example\.com/.*$/ 
-```
-```js
-  // A function that accepts some arguments. 
-  match: ({ url }) => url.host === "example.com"
-```
-```js
-  // Or, an array with any combination of the above
-  match: ["https://example.com", /^http:\/\/example.(org|com)\/.*/]
+match: "http://example.com/*"; // Matches any path after example.com
+match: "*.example.com/*"; // Matches any subdomain of example.com
 ```
 
-The full parameter description for functions is available [here](https://github.com/johnste/finicky/wiki/Function-parameters)
+2. **Regular Expression matching**:
+
+More powerful than wildcard string matching, but also more complex to read and write.
+
+```js
+match: /^https?:\/\/example\.com/.*$/  // Matches http or https URLs from example.com
+match: /\.(dev|test)\.example\.com$/   // Matches specific subdomains
+```
+
+3. **Function-based matching**:
+
+```js
+match: (url) => url.host === "example.com";
+match: (url) => url.pathname.startsWith("/api/");
+```
+
+4. **Combined matching**:
+
+```js
+match: [
+  "https://example.com",
+  /^http:\/\/example.(org|com)\/.*/,
+  (url) => url.pathname.includes("/hello"),
+];
+```
 
 # Selecting a browser
 
+Finicky provides multiple ways to specify which browser should handle a URL:
+
+### 1. Simple Browser Selection
+
 ```js
-module.exports = {
+export default {
   defaultBrowser: "Safari",
   handlers: [
     {
-      match: ({ url }) => url.host.endsWith("example.org"),
+      match: (url) => url.host.endsWith("example.org"),
       browser: "Firefox",
     },
   ],
 };
 ```
 
-### 1. Browser (or app) as a string:
+### 2. Browser Selection Methods
+
+#### A. Using browser names or bundle IDs:
 
 ```js
-  // Name
-  browser: "Google Chrome" 
-```
-```js
-  // Bundle identifier (useful when the app name isn't unique)
-  browser: "com.google.Chrome" 
-```
-```js
-  // Path to application. Useful when both name and bundle id aren't unique
-  browser: "/Applications/Firefox.app" 
+browser: "Google Chrome"; // By app name
+browser: "com.google.Chrome"; // By bundle ID
+browser: "/Applications/Firefox.app"; // By app path
 ```
 
-Finicky will try detect automatically if what was entered was a name, a bundle id or a path name. If you don't know what bundle id to use, see [this wiki entry](https://github.com/johnste/finicky/wiki/Troubleshooting-&-Tips#i-want-to-use-the-openerbundleid-option-but-i-dont-know-what-bundle-id-to-listen-to)
-
-### 2. You can define more options with a browser object.
-
-If you want to force the string type you can supply it in a browser object:
+#### B. Using browser profiles (Chromium browsers):
 
 ```js
-  browser: {
-    name: "Google Chrome",
-    appType: "appName" // Force name type. "appName", "bundleId" or "appPath",
-    openInBackground: true // or false, force opening the browser in the background
-  }
-```
-
-From [Finicky 3.2](https://github.com/johnste/finicky/releases/tag/v3.2.0), you can specify a profile to activate when using Chrome, Brave, Edge or Vivaldi as your browser.
-
-```js
-{
-  match: "example.com/*",
-  browser: { 
-    name: "Google Chrome",
-    profile: "Default", 
-  }
-},
-{      
-  match: "example.org/*",
-  browser: { 
-    name: "Google Chrome",
-    profile: "Profile 1", 
-  }
+browser: "Google Chrome:Personal"     // Profile name after colon
+browser: {
+  name: "Google Chrome",
+  profile: "Personal"
 }
 ```
 
-The profile name you supply to Finicky must match the folder name of the profile. For Chrome, the folders are located at ~/Library/Application Support/Google/Chrome. Folder names are called "Profile 1", "Profile 2", etc.
-
-You can list the profiles with there names via following shell snippet:
-```bash
-for profile in ~/Library/Application\ Support/Google/Chrome/Profile*; do                     
-    echo "$profile: $(jq .profile.name "$profile/Preferences")"                   
-done
-```
-
-
-⚠️ Please note ⚠️ If you supply a folder name of a profile that does not exist, e.g. "Avocado", Chrome and Brave will create a new profile using that folder name. This appears to work pretty well, but I would advise against this since there is a risk corrupt your Chrome configuration. In the future, I want to add some verification to avoid this possibility, so it might stop working.
-
-### 3. A browser function that returns either a browser string or object
+#### C. Advanced browser configuration:
 
 ```js
-  browser: ({ url }) => url.host === "example.com" ? "Google Chrome" : "Firefox"
+browser: {
+  name: "Google Chrome",
+  appType: "appName",     // Force name type: "appName", "bundleId" or "appPath"
+  openInBackground: true, // Open in background instead of foreground
+  profile: "Work",
+}
 ```
+
+#### D. Dynamic browser selection:
+
 ```js
-  browser: ({ urlString }) => {
-    name: "Google Chrome",
-    openInBackground: urlString.includes("facebook")
-  }
+browser: (url) => {
+  if (url.host === "example.com") return "Google Chrome";
+  if (url.host === "work.example.com") return "Firefox";
+  return "Safari";
+};
+
+// Or with dynamic background opening:
+browser: (url) => ({
+  name: "Google Chrome",
+  openInBackground: url.href.includes("facebook"),
+});
 ```
 
 # Rewriting urls
 
-If you want to change the incoming url in any way, you can do that in a couple of different ways.
+URL rewriting allows you to modify URLs before they are opened. Here are the different ways to rewrite URLs:
 
 ```js
-module.exports = {
-  defaultBrowser: "Safari",
+export default {
   rewrite: [
+    // Simple string replacement
     {
-      match: ({ url }) => url.host.endsWith("example.org"),
+      match: "example.org/*",
       url: "https://gitlab.com",
+    },
+
+    // Using URL instance
+    {
+      match: "example.org/*",
+      url: new URL("https://example.com"),
+    },
+
+    // Dynamic URL modification
+    {
+      match: "example.org/*",
+      url: (url) => {
+        url.pathname = "/hello";
+        return url;
+      },
+    },
+
+    // Complex URL transformation
+    {
+      match: /^https?:\/\/old\.example\.com\/(.*)/,
+      url: (url) => {
+        const newUrl = new URL("https://new.example.com");
+        newUrl.pathname = url.pathname;
+        newUrl.search = url.search;
+        return newUrl;
+      },
     },
   ],
 };
 ```
 
-The url property can either be:
+# Type checking
+
+If your text editor / IDE supports type checking, you can enable it like this.
+
+## JavaScript
 
 ```js
-  // A string for the a completely new url
-  url: "http://example.com?something=else"
-```
-```js
-  // A URL Object
-  url: {
-    "host": "example.com",
-    "protocol": "https"
-  }
-```
-```js
-  // A function that returns either a url string or a url object
-  url: ({ url }) => {
-    return {
-      ...url,
-      protocol: "https"
-    }
-  }
-```
-# Parameters 
-Matcher, browser and url function callback all accept the same options object as the only argument. Below is the full object including a description of the parts.
+// @ts-check
 
-```js
-// Options object:
-// Available as the first parameter when using match, browser or url functions.
+/**
+ * @typedef {import('/Applications/Finicky.app/Contents/Resources/finicky.d.ts').FinickyConfig} FinickyConfig
+ */
 
-{
-  "urlString": "http://username:password@example.com:3000/pathname/?search=test#hash", // The full URL string
-  "url": { // The URL parsed into parts
-    "username": "username",
-    "host": "example.com",
-    "protocol": "http",
-    "pathname": "/pathname/",
-    "search": "search=test",
-    "password": "password",
-    "port": 3000,
-    "hash": "hash"
-  },
-  "opener": {
-    "pid": 1337,
-    "path": "/Users/user/Applications/Example.app",
-    "bundleId": "com.example.app",
-    "name": "Example app"
-  },
-  "keys": { // DEPRECATED, replaced by finicky.getKeys – Status of modifier keys on keyboard. 
-    "control": false,
-    "function": false,
-    "shift": false,
-    "option": false,
-    "command": false,
-    "capsLock": false
-  },
-  "sourceBundleIdentifier": "net.kassett.finicky", // DEPRECATED, use opener.bundleId instead
-  "sourceProcessPath": "/Applications/Finicky.app" // DEPRECATED, use opener.path instead
-}
-```
-
-# Example configuration
-
-```js
-module.exports = {
-  defaultBrowser: "Google Chrome",
-  options: {
-    // Hide the finicky icon from the top bar
-    hideIcon: true
-  },
-  handlers: [
-    {
-      // Open any link clicked in Slack in Safari
-      match: ({ opener }) =>
-        opener.bundleId === "com.tinyspeck.slackmacgap",
-      browser: "Safari"
-    },
-    {
-      // You can get the path of the process that triggered Finicky (EXPERIMENTAL)
-      match: ({ opener }) =>
-        opener.path && opener.path.startsWith("/Applications/Slack.app"),
-      browser: "Firefox"
-    },
-    {
-      match: ["http://zombo.com"],
-      browser: {
-        name: "Google Chrome Canary",
-        // Force opening the link in the background
-        openInBackground: true
-      }
-    },
-    {
-      match: finicky.matchHostnames(["example.com"]),
-      // Opens the first running browsers in the list. If none are running, the first one will be started.
-      browser: ["Google Chrome", "Safari", "Firefox"]
-    },
-    {
-      match: ["http://example.com"],
-      // Don't open any browser for this url, effectively blocking it
-      browser: null
-    },
-    {
-      // Open links in Safari when the option key is pressed
-      // Valid keys are: shift, option, command, control, capsLock, and function.
-      // Please note that control usually opens a tooltip menu instead of visiting a link
-      match: () => finicky.getKeys().option,
-      browser: "Safari"
-    }
-  ]
+/**
+ * @type {FinickyConfig}
+ */
+export default {
+  // ... your configuration here
 };
 ```
 
-# API specification
+## TypeScript
 
-### finicky.log(message: string)
-Logs a string to the finicky console
+```ts
+// ~/.finicky.ts
+import type { FinickyConfig } from "/Applications/Finicky.app/Contents/Resources/finicky.d.ts";
+
+export default {
+  // ... your configuration here
+} satisfies FinickyConfig;
+```
+
+# Function Parameters
+
+All function callbacks (matcher, browser, and url) receive the same parameters:
+
+```typescript
+type CallbackParams = {
+  url: URL; // The URL to be handled
+  options: {
+    opener: {
+      name: string; // Name of the app that opened the URL
+      bundleId: string; // Bundle ID of the opener
+      path: string; // Path to the opener app
+    } | null;
+  };
+};
+```
+
+# Utility Functions
+
+Finicky provides several utility functions to help with configuration:
+
 ```js
-module.exports = {
+// Logging
+console.log("Log message to console");
+console.warn("Log warning message to console");
+console.error("Log error message to console");
+
+// URL matching
+finicky.matchHostnames(["example.com", "*.example.org"]);
+
+// System information
+const modifiers = finicky.getModifierKeys(); // Get current modifier key states
+// Returns: {
+//   shift: boolean,     // Is shift key pressed?
+//   option: boolean,    // Is option/alt key pressed?
+//   command: boolean,   // Is command key pressed?
+//   control: boolean,   // Is control key pressed?
+//   capsLock: boolean,  // Is caps lock on?
+//   fn: boolean        // Is fn key pressed?
+// }
+
+const systemInfo = finicky.getSystemInfo(); // Get system information
+// Returns: {
+//   localizedName: string,  // Localized system name
+//   name: string           // System name
+// }
+
+const powerInfo = finicky.getPowerInfo(); // Get power/battery information
+// Returns: {
+//   isCharging: boolean,    // Is device charging?
+//   isConnected: boolean,   // Is power connected?
+//   percentage: number | null  // Battery percentage (null if not available)
+// }
+
+// App state
+const isRunning = finicky.isAppRunning("Google Chrome"); // Check if an app is running
+// Returns: boolean  // true if the app is running, false otherwise
+```
+
+# Complete Example Configuration
+
+Here's a comprehensive example showing various Finicky features:
+
+```js
+export default {
   defaultBrowser: "Google Chrome",
-  handlers: [{
-    match: ({ url, urlString }) => {
-      finicky.log("Received URL " + urlString);
-      return url.host === "apple.com";
-    }
-    browser: "Safari"
-  }]
-}
-```
+  options: {
+    checkForUpdate: true,
+    logRequests: true,
+  },
 
-### finicky.notify(title: string, subtitle: string)
-Display a notification
-```js
-module.exports = {
-  defaultBrowser: "Google Chrome",
-  handlers: [{
-    match: ({ url, urlString }) => {
-      finicky.notify("Received URL", urlString);
-      return url.host === "apple.com";
-    }
-    browser: "Safari"
-  }]
-}
-```
-### finicky.getBattery() => { isCharging: bool, isPluggedIn: bool, chargePercentage: number } 
-Get the battery status. 
+  // URL rewriting rules
+  rewrite: [
+    {
+      match: "old.example.com/*",
+      url: "https://new.example.com",
+    },
+    {
+      match: /^https?:\/\/redirect\.example\.com\/(.*)/,
+      url: (url) => {
+        const newUrl = new URL("https://target.example.com");
+        newUrl.pathname = url.pathname;
+        return newUrl;
+      },
+    },
+  ],
 
-```js
-module.exports = {
-  // Use Safari as default when battery is low
-  defaultBrowser: () => finicky.getBattery().chargePercentage < 50 ? "Safari" : "Google Chrome",
-}
-```
-
-### finicky.getKeys() => { key: bool }
-Get the pressed status of keyboard modifier keys. Available keys are "control", "function", "shift", "option", "command", "capsLock"
-
- ```js
-if (finicky.getKeys().command) { 
-  finicky.log("Command is pressed")
-}
-```
-
-
-### finicky.getSystemInfo() => { localizedName: string, name: string }
-Get system information
-
- ```js
-finicky.getSystemInfo() // returns {"localizedName":"John’s Mac mini","name":"Johns-Mac-mini.local"}
-```
-
-
-### finicky.matchHostnames(matchers: string | RegExp | (string | RegExp)[]) => bool
-Utility function to make it easier to match on the domain/hostnames part 
-```js
-module.exports = {
-  defaultBrowser: "Google Chrome",
-  handlers: [{
-    match: finicky.matchHostnames(["apple.com", /example\.(com|org|net)/]),
-    browser: "Safari"
-  }]
-}
+  // Browser selection rules
+  handlers: [
+    {
+      match: "work.example.com/*",
+      browser: {
+        name: "Google Chrome",
+        profile: "Work",
+        openInBackground: true,
+      },
+    },
+    {
+      match: "personal.example.com/*",
+      browser: "Google Chrome:Personal",
+    },
+    {
+      match: "safari.example.com/*",
+      browser: "Safari",
+    },
+    {
+      match: (url) => url.host.endsWith(".dev"),
+      browser: "Firefox",
+    },
+  ],
+};
 ```
