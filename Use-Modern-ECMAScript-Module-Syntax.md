@@ -15,3 +15,5 @@ export default {
   // ... configuration
 };
 ```
+
+Finicky v4 supports this syntax for the time being to make upgrading simpler, but support for this configuration will be removed in a future version.
