@@ -1,4 +1,4 @@
-Instead of using CommonJS (module.exports), it's recommended to use modern ECMAScript module syntax in your configuration file. Here's how to update your configuration:
+Instead of using CommonJS (module.exports), use modern ECMAScript module syntax in your configuration file. Here's how to update your configuration:
 
 ❌ Don't use CommonJS syntax:
 ```js
