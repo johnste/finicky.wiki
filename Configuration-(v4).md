@@ -18,7 +18,7 @@ export default {
   defaultBrowser: "Google Chrome",
   options: {
     // Check for updates. Default: true
-    checkForUpdate: true,
+    checkForUpdates: true,
     // Log every request to file. Default: false
     logRequests: false,
   },
@@ -282,7 +282,7 @@ Here's a comprehensive example showing various Finicky features:
 export default {
   defaultBrowser: "Google Chrome",
   options: {
-    checkForUpdate: true,
+    checkForUpdates: true,
     logRequests: true,
   },
 
