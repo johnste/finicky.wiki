@@ -1,5 +1,8 @@
 ## Finicky 4
 
+**TLDR**: There's no longer a menu item. To open the helper window, start finicky directly like an app.
+
+
 <img width="402" align="right" alt="image" src="https://github.com/user-attachments/assets/e468ca85-93c1-4cb1-98b2-743790518adb" />
 
 Finicky 4 is a complete rewrite of Finicky. The plan has been to have Finicky work like always, making the upgrade unnoticeable. That being said, some things have changed.
