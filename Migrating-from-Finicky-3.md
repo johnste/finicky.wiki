@@ -1,5 +1,7 @@
 ## Finicky 4
 
+<img width="402" align="right" alt="image" src="https://github.com/user-attachments/assets/e468ca85-93c1-4cb1-98b2-743790518adb" />
+
 Finicky 4 is a complete rewrite of Finicky. The plan has been to have Finicky work like always, making the upgrade unnoticeable. That being said, some things have changed.
 
 1. Finicky now runs on demand. Finicky 3 was always running in the background, taking up some resources. Finicky will now start, parse and evaluate the configuration and then close down shortly after. This also means the menu bar Finicky previously displayed is no longer available. Most workflows are supported in the new configuration window, but some aren't, for example evaluating urls for testing.
