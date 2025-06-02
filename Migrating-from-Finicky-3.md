@@ -15,6 +15,10 @@ Finicky 4 is a complete rewrite of Finicky. The plan has been to have Finicky wo
 
 4. Finicky now uses [URL interfaces](https://developer.mozilla.org/en-US/docs/Web) instead of custom URL objects. Again, Finicky is backwards compatible and supports the old `url` and `urlString` parameters, but the ideal way to use Finicky 4 is using URL objects.
 
+### Technical details
+
+- The bundle identifier has changed from `net.kassett.finicky` to `se.johnste.finicky`
+- The app now checks for updates via a small API to make the app less complicated. These requests go to `finicky.johnste.se`
 
 ### Why rewrite Finicky? 
 
