@@ -27,4 +27,4 @@ I decided to rewrite Finicky because of a couple of reasons:
 - to fix a couple of mistakes that were made in the API design
 - to make Finicky not run in the background constantly
 - to enable the possibility of a multiplatform app (nothing planned though)
-- to make it easier to extend the application and provide new features
+- to make it easier to new features
