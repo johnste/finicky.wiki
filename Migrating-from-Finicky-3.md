@@ -25,6 +25,6 @@ Finicky 4 is a complete rewrite of Finicky. The plan has been to have Finicky wo
 I decided to rewrite Finicky because of a couple of reasons:
 - to not have to maintain a project that required XCode
 - to fix a couple of mistakes that were made in the API design
-- to make Finicky not run in the background constantly
+- to make Finicky not run in the background, saving some system resources
 - to enable the possibility of a multiplatform app (nothing planned though)
 - to make it easier to new features
