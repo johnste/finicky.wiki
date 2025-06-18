@@ -5,8 +5,9 @@ Feel free to add your own ideas for how to use Finicky.
 ```js
 rewrite: [{
     match: ({url}) => url.protocol === "http",
-    url: {
-        protocol: "https"
+    url: (url) => {
+      url.protocol = "https";
+      return url;
     }
 }]
 ```
