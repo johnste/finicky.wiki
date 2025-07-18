@@ -198,6 +198,22 @@ handlers: [{
 }]
 ```
 
+### Match only one of multiple conditions
+
+For example, you may want to only open matching URLs from any of a group of domains:
+
+```js
+  handlers: [
+    {
+      match: (url) => {
+        const chromeDomains = ["office.com", "box.com", "microsoft.com"];
+        return chromeDomains.some(domain => url.host.endsWith(domain));
+      },
+      browser: "Google Chrome",
+    },
+  ],
+```
+
 ### Open [Jitsi](https://github.com/jitsi) links in [Jitsi desktop](https://github.com/jitsi/jitsi-meet-electron) app for MacOS
 
 ```js
