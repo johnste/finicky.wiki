@@ -461,7 +461,7 @@ module.exports = {
 
 ### Open link in browser selector like Browserosaurus
 
-On occasions, it's not possible to select a browser programmatically, it's useful to open a browser selector. Since there's [none](https://github.com/johnste/finicky/issues/5) yet in Finicky, it's possible to use [Browserosaurus](https://github.com/will-stone/browserosaurus).
+On occasions, it's not possible to select a browser programmatically, it's useful to open a browser selector. Since there's [none](https://github.com/johnste/finicky/issues/5) yet in Finicky, it's possible to use [Browserosaurus](https://github.com/will-stone/browserosaurus) (⚠️ Please note that Browserosaurus was archived by its owner on Aug 2, 2025).
 
 Example with slack login URLs, e.g. when adding a Workspace from the app :
 
