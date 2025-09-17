@@ -21,6 +21,10 @@ export default {
     checkForUpdates: true,
     // Log every request to file. Default: false
     logRequests: false,
+    // Keep Finicky running in the background
+    keepRunning: false,
+    // Hide the Finicky icon from the menu bar
+    hideIcon: false
   },
   rewrite: [
     {
