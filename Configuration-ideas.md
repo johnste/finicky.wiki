@@ -115,23 +115,20 @@ handlers: [{
     browser: "us.zoom.xos"
   }],
   rewrite: [{
-    match: ({
-      url
-    }) => url.host.includes("zoom.us") && url.pathname.includes("/j/"),
-    url({
-      url
-    }) {
+    match: (url) => url.host.includes("zoom.us") && url.pathname.includes("/j/"),
+    url: (url) => {
       try {
-        var pass = '&pwd=' + url.search.match(/pwd=(\w*)/)[1];
+        const match = url.search.match(/pwd=(\w*)/);
+        var pass = match ? '&pwd=' + match[1] : '';
       } catch {
-        var pass = ""
+        var pass = "";
       }
-      var conf = 'confno=' + url.pathname.match(/\/j\/(\d+)/)[1];
-      return {
-        search: conf + pass,
-        pathname: '/join',
-        protocol: "zoommtg"
-      }
+      const pathMatch = url.pathname.match(/\/j\/(\d+)/);
+      var conf = 'confno=' + (pathMatch ? pathMatch[1] : '');
+      url.search = conf + pass;
+      url.pathname = '/join';
+      url.protocol = "zoommtg";
+      return url;
     }
   }]
 ```
