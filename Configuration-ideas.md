@@ -62,21 +62,16 @@ rewrite: [
   {
     match: () => true,
     url: (url) => {
-      const newUrl = new URL(url.href);
-
       const removeKeysStartingWith = ["utm_", "uta_"];
       const removeKeys = ["fbclid", "gclid"];
 
-      for (const key of [...newUrl.searchParams.keys()]) {
-        if (
-          removeKeysStartingWith.some((prefix) => key.startsWith(prefix))
-          || removeKeys.includes(key)
-        ) {
-          newUrl.searchParams.delete(key);
+      for (const key of [...url.searchParams.keys()]) {
+        if (removeKeysStartingWith.some((prefix) => key.startsWith(prefix)) || removeKeys.includes(key)) {
+          url.searchParams.delete(key);
         }
       }
 
-      return newUrl.href;
+      return url.href;
     }
   }
 ]
