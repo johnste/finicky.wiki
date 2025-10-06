@@ -58,24 +58,28 @@ rewrite: [{
 ### Remove all marketing/tracking information from urls
 
 ```js
-rewrite: [{
-    match: () => true, // Execute rewrite on all incoming urls to make this example easier to understand
-    url: ({url}) => {
-        const removeKeysStartingWith = ["utm_", "uta_"]; // Remove all query parameters beginning with these strings
-        const removeKeys = ["fbclid", "gclid"]; // Remove all query parameters matching these keys
+rewrite: [
+  {
+    match: () => true,
+    url: (url) => {
+      const newUrl = new URL(url.href);
 
-        const search = url.search
-            .split("&")
-            .map((parameter) => parameter.split("="))
-            .filter(([key]) => !removeKeysStartingWith.some((startingWith) => key.startsWith(startingWith)))
-            .filter(([key]) => !removeKeys.some((removeKey) => key === removeKey));
+      const removeKeysStartingWith = ["utm_", "uta_"];
+      const removeKeys = ["fbclid", "gclid"];
 
-        return {
-            ...url,
-            search: search.map((parameter) => parameter.join("=")).join("&"),
-        };
-    },
-}]
+      for (const key of [...newUrl.searchParams.keys()]) {
+        if (
+          removeKeysStartingWith.some((prefix) => key.startsWith(prefix))
+          || removeKeys.includes(key)
+        ) {
+          newUrl.searchParams.delete(key);
+        }
+      }
+
+      return newUrl.href;
+    }
+  }
+]
 ```
 
 ### Redirect google links to duckduckgo.com
