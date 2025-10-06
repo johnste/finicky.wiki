@@ -17,8 +17,8 @@ rewrite: [{
 ```js
 handlers: [{
     // Open any link clicked in Mail & Outlook in Google Chrome
-    match: ({opener}) =>
-        ["com.apple.mail", "com.microsoft.Outlook"].includes(opener.bundleId),
+    match: (_url, {opener}) =>
+        ["com.apple.mail", "com.microsoft.Outlook"].includes(opener?.bundleId ?? ""),
     browser: "Google Chrome"
 }]
 ```
@@ -28,7 +28,7 @@ or
 ```js
 handlers: [{
     // Open any link clicked in Mail & Outlook in Google Chrome
-    match: ({opener}) =>
+    match: (_url, {opener}) =>
         ["Mail", "Microsoft Outlook"].includes(opener.name),
     browser: "Google Chrome"
 }]
