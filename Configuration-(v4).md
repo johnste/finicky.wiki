@@ -224,16 +224,16 @@ export default {
 All function callbacks (matcher, browser, and url) receive the same parameters:
 
 ```typescript
-type CallbackParams = {
-  url: URL; // The URL to be handled
+type CallbackFunc = (
+  url: URL, // The URL to be handled
   options: {
     opener: {
       name: string; // Name of the app that opened the URL
       bundleId: string; // Bundle ID of the opener
       path: string; // Path to the opener app
     } | null;
-  };
-};
+  }
+) => boolean;
 ```
 
 # Utility Functions
