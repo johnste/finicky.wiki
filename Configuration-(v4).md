@@ -147,7 +147,7 @@ browser: (url) => ({
 
 # Rewriting urls
 
-URL rewriting allows you to modify URLs before they are opened. Here are the different ways to rewrite URLs:
+URL rewriting allows you to modify URLs before they are opened. This process is ordered: URLs are first processed through rewrite rules, then the rewritten URLs are matched against handlers to determine the browser to open. Examples of different URL rewriting methods:
 
 ```js
 export default {
