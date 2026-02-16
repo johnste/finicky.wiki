@@ -123,7 +123,7 @@ browser: {
 ```js
 browser: {
   name: "Google Chrome",
-  appType: "appName",     // Force name type: "appName", "bundleId" or "appPath"
+  appType: "appName",     // Force name type: "appName", "bundleId" or "path"
   openInBackground: true, // Open in background instead of foreground
   profile: "Work",
 }
