@@ -273,6 +273,29 @@ rewrite: [{
 }]
 ```
 
+### Open Chrome PWA apps with the correct URL
+Chrome PWAs (installed via Chrome's "Install as app") use `app_mode_loader` under the hood, which ignores URL arguments and always opens the app's default page. To pass the actual URL, launch Chrome directly with `--app-id` and `--app-launch-url-for-shortcuts-menu-item` flags.
+Find the PWA's app ID from its Info.plist:
+```sh
+defaults read ~/Applications/Chrome\ Apps.localized/YOUR_APP.app/Contents/Info.plist CrAppModeShortcutID
+```
+Example with Google Meet:
+```js
+handlers: [{
+  match: /^https?:\/\/meet\.google\.com\//,
+  browser: (url) => ({
+    name: "Google Chrome",
+    profile: "Default",
+    args: [
+      "--app-id=kjgfgldnnfoeklkmfkjfagphfepbbdan",
+      `--app-launch-url-for-shortcuts-menu-item=${url.toString()}`
+    ]
+  })
+}]
+```
+`profile` is required to force a new Chrome instance that respects the args. Without it, macOS reuses the existing Chrome process and drops the flags.
+Requires Finicky v4.2.1+.
+
 ### Open Discord links in Discord app
 
 ```js
