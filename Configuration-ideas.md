@@ -55,7 +55,7 @@ rewrite: [{
 }]
 ```
 
-### Remove all marketing/tracking information from urls
+### Remove all marketing/tracking information from URLs
 
 ```js
 rewrite: [
@@ -178,6 +178,8 @@ handlers: [{
 ```
 
 ### Skip vk.com link tracking (vk.com/away.php)
+
+Also added to [Remove all marketing/tracking information from URLs](#remove-all-marketingtracking-information-from-urls), above.
 
 ```js
 rewrite: [{
