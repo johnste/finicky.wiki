@@ -80,8 +80,6 @@ rewrite: [
         }
       }
 
-      url.searchParams.sort();
-
       return url.href;
     },
   },
