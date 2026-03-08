@@ -60,21 +60,32 @@ rewrite: [{
 ```js
 rewrite: [
   {
-    match: () => true,
-    url: (url) => {
-      const removeKeysStartingWith = ["utm_", "uta_"];
-      const removeKeys = ["fbclid", "gclid"];
+    match: m => true,
+    url: url => {
+      const lower = s => String(s || "").toLowerCase(),
+        removeExact = new Set(["fbclid", "gclid", "dclid", "gbraid", "wbraid", "msclkid", "ttclid", "twclid", "li_fat_id", "mkt_tok", "mc_cid", "mc_eid", "igsh", "si", "feature", "ref", "ref_src", "spm"]),
+        removePrefixes = ["utm_", "uta_", "ga_", "pk_", "vero_"],
+        removeByValue = new Set(["share", "social", "social_media", "social_network"]),
 
-      for (const key of [...url.searchParams.keys()]) {
-        if (removeKeysStartingWith.some((prefix) => key.startsWith(prefix)) || removeKeys.includes(key)) {
+      keys = [...url.searchParams.keys()];
+
+      for (const key of keys) {
+        const k = lower(key), v = lower(url.searchParams.get(key)),
+          isExact = removeExact.has(k),
+          isPrefix = removePrefixes.some(p => k.startsWith(p)),
+          isValueNoise = (k === "source" || k === "src" || k === "medium") && removeByValue.has(v);
+
+        if (isExact || isPrefix || isValueNoise) {
           url.searchParams.delete(key);
         }
       }
 
+      url.searchParams.sort();
+
       return url.href;
-    }
-  }
-]
+    },
+  },
+],
 ```
 
 ### Redirect google links to duckduckgo.com
