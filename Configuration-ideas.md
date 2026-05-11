@@ -12,6 +12,18 @@ rewrite: [{
 }]
 ```
 
+### MacOS: Create bookmarks that opens Finicky
+```js
+rewrite: [{
+    // Support bookmarks like finicky://open?url=https://example.com
+    match: "finicky://open?url=*",
+    url: (url) => {
+      const target = url.searchParams.get("url");
+      return target;
+    },
+}]
+```
+
 ### Matching an array of multiple apps
 
 ```js
