@@ -12,7 +12,7 @@ rewrite: [{
 }]
 ```
 
-### MacOS: Create bookmarks that opens Finicky
+### MacOS: Create bookmarks that open Finicky
 ```js
 rewrite: [{
     // Support bookmarks like finicky://open?url=https://example.com
